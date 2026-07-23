@@ -53,25 +53,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Name: "startupicon"; Description: "Start with Windows"; GroupDescription: "Additional options:"; Flags: unchecked
 
 [Files]
-; Main application (single-file .exe with managed code embedded)
-Source: "..\publish\SmartMacroAI.exe"; DestDir: "{app}"; Flags: ignoreversion
-; Native DLLs required at runtime (not embedded in single-file)
-Source: "..\publish\*.dll"; DestDir: "{app}"; Flags: ignoreversion
-; PDB for crash diagnostics (optional)
-Source: "..\publish\SmartMacroAI.pdb"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
-; OCR trained data (required for OCR features)
-Source: "..\publish\tessdata\*"; DestDir: "{app}\tessdata"; Flags: ignoreversion recursesubdirs createallsubdirs
-; Playwright browsers (optional, nếu có)
-Source: "..\publish\.playwright\*"; DestDir: "{app}\.playwright"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist; Components: playwright
-
-[Components]
-Name: "main"; Description: "SmartMacroAI Core (required)"; Types: full compact custom; Flags: fixed
-Name: "playwright"; Description: "Web Automation Support (Playwright browsers)"; Types: full
-
-[Types]
-Name: "full"; Description: "Full installation"
-Name: "compact"; Description: "Compact installation (no web automation)"
-Name: "custom"; Description: "Custom installation"; Flags: iscustom
+Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
