@@ -19,15 +19,15 @@ jobs:
         dotnet-version: '8.0.x'
 
     - name: Restore
-      run: dotnet restore SmartMacroAI/SmartMacroAI.csproj
+      run: dotnet restore SmartMacroAI.csproj
 
     - name: Publish
       run: |
-        dotnet publish SmartMacroAI/SmartMacroAI.csproj `
+        dotnet publish SmartMacroAI.csproj `
           -c Release `
           -r win-x64 `
           --self-contained true `
-          -o SmartMacroAI/publish
+          -o publish
 
     - name: Install Inno Setup
       run: choco install innosetup -y
@@ -35,10 +35,10 @@ jobs:
     - name: Build Installer
       run: |
         $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
-        & $iscc "SmartMacroAI/installer/SmartMacroAI_Setup.iss"
+        & $iscc "installer/SmartMacroAI_Setup.iss"
 
     - name: Upload Installer
       uses: actions/upload-artifact@v4
       with:
         name: SmartMacroAI-Setup
-        path: SmartMacroAI/installer_out/*.exe
+        path: release/*.exe
