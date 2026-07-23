@@ -62,7 +62,7 @@ public sealed class TutorialService
                 DescriptionKey = "ui_Tutorial_RunMacro_Desc",
                 TargetElement = "BtnRunMacro",
                 FallbackTitle = "Chạy Macro",
-                FallbackDescription = "Nhấn nút ▶ Chạy để bắt đầu. Dùng phím tắt Ctrl+F6 để Run/Stop nhanh.",
+                FallbackDescription = "Nhấn nút Chạy để bắt đầu. Dùng phím tắt Ctrl+F6 để chạy hoặc dừng nhanh.",
             },
             new TutorialStep
             {

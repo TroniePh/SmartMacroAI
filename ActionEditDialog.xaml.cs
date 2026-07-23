@@ -139,7 +139,7 @@ public partial class ActionEditDialog : Window
                 // Quick capture button
                 var btnSnipTemplate = new Button
                 {
-                    Content = "📷 " + Localization.LanguageManager.GetString("ui_ActionEdit_SnipCapture"),
+                    Content = Localization.LanguageManager.GetString("ui_ActionEdit_SnipCapture"),
                     Margin = new Thickness(0, 4, 0, 8),
                     Padding = new Thickness(12, 8, 12, 8),
                     Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#313244")),
@@ -191,7 +191,7 @@ public partial class ActionEditDialog : Window
                 AddFieldWithPickerButton("Y", px.Y.ToString(), "Y");
                 AddField("ExpectedColor", px.ExpectedColor, displayCaption: "Expected Color (#RRGGBB)");
                 AddField("Tolerance", px.Tolerance.ToString(), displayCaption: "Tolerance (0-255)");
-                AddCheckField("ScanRegion", px.ScanRegion, "🔍 Scan Region (tìm pixel trong vùng thay vì 1 điểm)");
+                AddCheckField("ScanRegion", px.ScanRegion, "Scan Region (tìm pixel trong vùng thay vì 1 điểm)");
                 AddField("ScanWidth", px.ScanWidth.ToString(), displayCaption: "Scan Width (0 = full)");
                 AddField("ScanHeight", px.ScanHeight.ToString(), displayCaption: "Scan Height (0 = full)");
                 FieldsPanel.Children.Add(new TextBlock
@@ -657,7 +657,7 @@ public partial class ActionEditDialog : Window
 
         var btnUp = new Button
         {
-            Content = "▲",
+                    Content = "Lên",
             Padding = new Thickness(8, 6, 8, 6),
             Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#45475A")),
             Foreground = InputFg,
@@ -679,7 +679,7 @@ public partial class ActionEditDialog : Window
 
         var btnDown = new Button
         {
-            Content = "▼",
+                    Content = "Xuống",
             Padding = new Thickness(8, 6, 8, 6),
             Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#45475A")),
             Foreground = InputFg,

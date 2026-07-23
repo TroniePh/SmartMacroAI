@@ -36,6 +36,8 @@ public partial class MainWindow : Window
     private CancellationTokenSource? _cts;
     private MacroRecorder? _recorder;
     private LogWindow? _logWindow;
+    private readonly List<string> _consoleLines = [];
+    private string _consoleFilter = "Logs";
     private int _runsToday;
     private IntPtr _editorTargetHwnd = IntPtr.Zero;
 
@@ -98,7 +100,7 @@ public partial class MainWindow : Window
     // ── Update Checker ──
     /// <summary>Fallback display / parse if assembly version is unavailable.</summary>
     public static string AppVersion => CurrentVersion;
-    private const string CurrentVersion   = "v1.6.2";
+    private const string CurrentVersion   = "v1.6.3";
     private const string GitHubApiUrl     = "https://api.github.com/repos/TroniePh/SmartMacroAI/releases/latest";
     private const string LandingPageUrl   = "https://tronieph.github.io/SmartMacroAI-Website/";
     /// <summary>GitHub rejects API calls without a descriptive User-Agent.</summary>
@@ -122,6 +124,7 @@ public partial class MainWindow : Window
             InitializeTrayIcon();
             SyncScriptToUi();
             LoadDashboard();
+            SetTopNavigation("Dashboard");
             UpdateProcessBar();
         }
         catch (Exception ex)
@@ -757,6 +760,27 @@ public partial class MainWindow : Window
         }
 
         ApplyPageChromeForView(viewName);
+        SetTopNavigation(viewName);
+    }
+
+    private void SetTopNavigation(string viewName)
+    {
+        var tabs = new Dictionary<string, Button>
+        {
+            ["Dashboard"] = TopBtnDashboard,
+            ["MacroEditor"] = TopBtnMacroEditor,
+            ["ImageRecognition"] = TopBtnImageRecognition,
+            ["OcrEngine"] = TopBtnOcrEngine,
+            ["StealthManager"] = TopBtnStealthManager,
+            ["ProfileManager"] = TopBtnProfileManager,
+            ["Settings"] = TopBtnSettings,
+        };
+        foreach (var (name, button) in tabs)
+        {
+            bool active = name == viewName;
+            button.Foreground = (Brush)FindResource(active ? "TextBrush" : "SubtextBrush");
+            button.BorderBrush = (Brush)FindResource(active ? "AccentBlueBrush" : "MantelBrush");
+        }
     }
 
     private void ApplyPageChromeForView(string viewName)
@@ -817,14 +841,43 @@ public partial class MainWindow : Window
     private void BtnAbout_Click(object sender, RoutedEventArgs e) => SetActiveView("About");
     private void BtnDonate_Click(object sender, RoutedEventArgs e) => SetActiveView("Donate");
 
-    private void BtnCopyPaypal_Click(object sender, RoutedEventArgs e)
+    private void TopMenu_Click(object sender, RoutedEventArgs e)
     {
-        try
-        {
-            Clipboard.SetText("nhocbobi22@gmail.com");
-            ShowToast(LanguageManager.GetString("ui_Donate_Copied"), isError: false);
-        }
-        catch { }
+        if (sender is not Button { ContextMenu: { } menu } button) return;
+        menu.PlacementTarget = button;
+        menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+        menu.IsOpen = true;
+    }
+
+    private void MenuUndo_Click(object sender, RoutedEventArgs e) => PerformUndo();
+    private void MenuRedo_Click(object sender, RoutedEventArgs e) => PerformRedo();
+
+    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ClickCount == 2)
+            ToggleWindowState();
+        else
+            DragMove();
+    }
+
+    private void MinimizeWindow_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+    private void MaximizeWindow_Click(object sender, RoutedEventArgs e) => ToggleWindowState();
+    private void CloseWindow_Click(object sender, RoutedEventArgs e) => Close();
+
+    private void ToggleWindowState() =>
+        WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+
+    private void TxtWorkspaceSearch_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (DashboardGrid is null) return;
+
+        string query = TxtWorkspaceSearch.Text.Trim();
+        var view = System.Windows.Data.CollectionViewSource.GetDefaultView(_dashboardRows);
+        view.Filter = item => item is DashboardRowVm row &&
+            (query.Length == 0 ||
+             row.MacroName.Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
+             row.TargetWindow.Contains(query, StringComparison.CurrentCultureIgnoreCase));
+        view.Refresh();
     }
 
     private void BtnDashEdit_Click(object sender, RoutedEventArgs e)
@@ -853,9 +906,7 @@ public partial class MainWindow : Window
             var template = dlg.SelectedTemplate;
             _currentScript = new MacroScript
             {
-                Name = template.Name.Replace("🔐", "").Replace("📊", "").Replace("🔄", "")
-                                  .Replace("🔍", "").Replace("⌨️", "").Replace("📋", "")
-                                  .Replace("📸", "").Replace("🚀", "").Replace("🎮", "").Trim()
+                Name = template.Name.Trim()
             };
             _currentScript.TargetWindowTitle = template.TargetWindowTitle;
             _actions.Clear();
@@ -1700,9 +1751,6 @@ public partial class MainWindow : Window
         int active = _dashboardRows.Count(r => r.IsRunning);
         TxtActiveProcesses.Text = string.Format(LanguageManager.GetString("ui_ProcessBar_Fmt"), active, _hiddenWindows.Count);
         TxtActiveThreads.Text = active.ToString();
-        ProcessDot.Fill = active > 0
-            ? (Brush)FindResource("AccentYellowBrush")
-            : (Brush)FindResource("AccentGreenBrush");
 
         RefreshDashboardStats();
     }
@@ -1813,7 +1861,7 @@ public partial class MainWindow : Window
 
         if (selectedRows.Count == 0)
         {
-            ShowToast("Chưa chọn macro nào. Hãy tick ☑ các macro muốn chạy song song.", isError: true);
+            ShowToast("Chưa chọn macro nào. Hãy chọn các macro muốn chạy song song.", isError: true);
             return;
         }
 
@@ -2458,7 +2506,7 @@ public partial class MainWindow : Window
         var headerRow = new DockPanel { LastChildFill = false };
         var titleTb = new TextBlock
         {
-            Text = $"🛡 {tc.DisplayName} — {LanguageManager.GetString("ui_Canvas_TryLabel")} ({tc.TryActions.Count}) / {LanguageManager.GetString("ui_Canvas_CatchLabel")} ({tc.CatchActions.Count})",
+            Text = $"{tc.DisplayName} — {LanguageManager.GetString("ui_Canvas_TryLabel")} ({tc.TryActions.Count}) / {LanguageManager.GetString("ui_Canvas_CatchLabel")} ({tc.CatchActions.Count})",
             Foreground = new SolidColorBrush(Color.FromRgb(255, 180, 120)),
             FontWeight = FontWeights.Bold,
             VerticalAlignment = VerticalAlignment.Center,
@@ -2602,7 +2650,7 @@ public partial class MainWindow : Window
         var headerRow = new DockPanel { LastChildFill = false };
         var titleTb = new TextBlock
         {
-            Text = $"❓ {iv.DisplayName}: {iv.VarName} {iv.CompareOp} {iv.Value}",
+            Text = $"{iv.DisplayName}: {iv.VarName} {iv.CompareOp} {iv.Value}",
             Foreground = new SolidColorBrush(Color.FromRgb(150, 190, 255)),
             FontWeight = FontWeights.Bold,
             VerticalAlignment = VerticalAlignment.Center,
@@ -2752,7 +2800,7 @@ public partial class MainWindow : Window
         var headerRow = new DockPanel { LastChildFill = false };
         var titleTb = new TextBlock
         {
-            Text = $"🔍 {img.DisplayName}: {FormatIfImageCardDetail(img)}",
+            Text = $"{img.DisplayName}: {FormatIfImageCardDetail(img)}",
             Foreground = new SolidColorBrush(Color.FromRgb(250, 179, 135)),
             FontWeight = FontWeights.Bold,
             VerticalAlignment = VerticalAlignment.Center,
@@ -2999,7 +3047,7 @@ public partial class MainWindow : Window
         string breakStr = string.IsNullOrEmpty(r.BreakIfImagePath)
             ? ""
             : string.Format(LanguageManager.GetString("ui_Canvas_BreakWhen"), Path.GetFileName(r.BreakIfImagePath));
-        return "🔁 " + string.Format(LanguageManager.GetString("ui_Canvas_RepeatLabel"), count, r.IntervalMs, breakStr);
+        return string.Format(LanguageManager.GetString("ui_Canvas_RepeatLabel"), count, r.IntervalMs, breakStr);
     }
 
     private UIElement BuildActionCard(MacroAction action, int displayIndex, object editDeleteTag)
@@ -3013,13 +3061,13 @@ public partial class MainWindow : Window
             ClickAction c => ("Click", "#89B4FA", $"X={c.X}  Y={c.Y}"),
             TypeAction t => ("Type Text", "#A6E3A1", $"\"{Truncate(t.Text, 25)}\""),
             WaitAction w => (w.DisplayName, "#F9E2AF", FormatWaitCardDetail(w)),
-            SetVariableAction sv => ("📦 " + sv.DisplayName, "#CBA6F7", $"GÁN {sv.VarName} = {Truncate(sv.Value, 18)} [{sv.Operation}]"),
-            IfVariableAction iv => ("❓ " + iv.DisplayName, "#89B4FA", $"{iv.VarName} {iv.CompareOp} {Truncate(iv.Value, 20)}"),
-            LogAction lg => ("📝 " + lg.DisplayName, "#9399B2", $"GHI: {Truncate(lg.Message, 40)}"),
-            TryCatchAction tc => ("🛡 " + tc.DisplayName, "#FE640B", $"THỬ ({tc.TryActions.Count}) / BẮT ({tc.CatchActions.Count})"),
+            SetVariableAction sv => (sv.DisplayName, "#CBA6F7", $"GÁN {sv.VarName} = {Truncate(sv.Value, 18)} [{sv.Operation}]"),
+            IfVariableAction iv => (iv.DisplayName, "#89B4FA", $"{iv.VarName} {iv.CompareOp} {Truncate(iv.Value, 20)}"),
+            LogAction lg => (lg.DisplayName, "#9399B2", $"GHI: {Truncate(lg.Message, 40)}"),
+            TryCatchAction tc => (tc.DisplayName, "#FE640B", $"THỬ ({tc.TryActions.Count}) / BẮT ({tc.CatchActions.Count})"),
             IfImageAction img => ("IF Image Found", "#FAB387", FormatIfImageCardDetail(img)),
             IfTextAction txt => ("IF Text Found", "#B4BEFE", $"\"{Truncate(txt.Text, 25)}\""),
-            WebAction wa => ("\U0001F310 Web Action", "#94E2D5", wa.ActionType switch
+            WebAction wa => ("Web Action", "#94E2D5", wa.ActionType switch
             {
                 WebActionType.Navigate => $"Navigate → {Truncate(wa.Url, 35)}",
                 WebActionType.Click => $"Click → {Truncate(wa.Selector, 35)}",
@@ -3030,9 +3078,9 @@ public partial class MainWindow : Window
             WebNavigateAction wn => ("Web: Navigate", "#94E2D5", Truncate(wn.Url, 40)),
             WebClickAction wc => ("Web: Click", "#94E2D5", Truncate(wc.CssSelector, 35)),
             WebTypeAction wt => ("Web: Type", "#94E2D5", $"{Truncate(wt.CssSelector, 20)} ← \"{Truncate(wt.TextToType, 15)}\""),
-            OcrRegionAction ocr => ("📋 " + ocr.DisplayName, "#74C7EC", $"ROI {ocr.ScreenX},{ocr.ScreenY} {ocr.ScreenWidth}x{ocr.ScreenHeight} → {{" + ocr.OutputVariableName + "}}"),
-            ClearVariableAction cv => ("🗑 " + cv.DisplayName, "#F5C2E7", string.IsNullOrWhiteSpace(cv.VarName) ? LanguageManager.GetString("ui_Canvas_ClearAll") : string.Format(LanguageManager.GetString("ui_Canvas_ClearVar"), cv.VarName)),
-            LogVariableAction lv => ("📋 " + lv.DisplayName, "#A6E3A1", "Log {{" + lv.VarName + "}}"),
+            OcrRegionAction ocr => (ocr.DisplayName, "#74C7EC", $"ROI {ocr.ScreenX},{ocr.ScreenY} {ocr.ScreenWidth}x{ocr.ScreenHeight} → {{" + ocr.OutputVariableName + "}}"),
+            ClearVariableAction cv => (cv.DisplayName, "#F5C2E7", string.IsNullOrWhiteSpace(cv.VarName) ? LanguageManager.GetString("ui_Canvas_ClearAll") : string.Format(LanguageManager.GetString("ui_Canvas_ClearVar"), cv.VarName)),
+            LogVariableAction lv => (lv.DisplayName, "#A6E3A1", "Log {{" + lv.VarName + "}}"),
             _ => (action.DisplayName, "#CDD6F4", ""),
         };
 
@@ -3245,7 +3293,7 @@ public partial class MainWindow : Window
 
         string branchName = marker.IsThen ? LanguageManager.GetString("ui_Canvas_ThenLabel") : LanguageManager.GetString("ui_Canvas_ElseLabel");
         AppendLog(string.Format(LanguageManager.GetString("ui_Log_AddedToThenElse"), newAction.DisplayName, branchName));
-        ShowToast($"✅ Added \"{newAction.DisplayName}\" → {branchName}", isError: false);
+        ShowToast($"Đã thêm \"{newAction.DisplayName}\" vào {branchName}", isError: false);
     }
 
     private void BtnAddIfImageBranch_Click(object sender, RoutedEventArgs e)
@@ -3281,7 +3329,7 @@ public partial class MainWindow : Window
 
         string branchName = marker.IsThen ? LanguageManager.GetString("ui_IfImage_ThenLabel") : LanguageManager.GetString("ui_IfImage_ElseLabel");
         AppendLog(string.Format(LanguageManager.GetString("ui_Log_AddedToThenElse"), newAction.DisplayName, branchName));
-        ShowToast($"✅ Added \"{newAction.DisplayName}\" → {branchName}", isError: false);
+        ShowToast($"Đã thêm \"{newAction.DisplayName}\" vào {branchName}", isError: false);
     }
 
     private void BtnClearCanvas_Click(object sender, RoutedEventArgs e) { PushUndo(); _actions.Clear(); RebuildCanvas(); AppendLog("Canvas cleared."); }
@@ -3743,7 +3791,7 @@ public partial class MainWindow : Window
     private void CmbOcrWindowTitle_DropDownOpened(object sender, EventArgs e) => PopulateCombo(CmbOcrWindowTitle);
 
     // ═══════════════════════════════════════════════════
-    //  IDENTIFY WINDOW (🎯 flash + bring to front)
+    //  IDENTIFY WINDOW (flash + bring to front)
     // ═══════════════════════════════════════════════════
 
     private void BtnIdentifyWindow_Click(object sender, RoutedEventArgs e)
@@ -4387,7 +4435,8 @@ public partial class MainWindow : Window
     private void AppendLog(string message)
     {
         string ts = DateTime.Now.ToString("HH:mm:ss");
-        TxtLogConsole.Text += $"[{ts}] {message}\n";
+        _consoleLines.Add($"[{ts}] {message}");
+        RenderConsole();
         LogScrollViewer.ScrollToEnd();
         _logWindow?.AppendLog(string.Empty, message);
     }
@@ -4395,12 +4444,46 @@ public partial class MainWindow : Window
     private void AppendLogWithMacroName(string macroName, string message)
     {
         string ts = DateTime.Now.ToString("HH:mm:ss");
-        TxtLogConsole.Text += $"[{ts}] [{macroName}] {message}\n";
+        _consoleLines.Add($"[{ts}] [{macroName}] {message}");
+        RenderConsole();
         LogScrollViewer.ScrollToEnd();
         _logWindow?.AppendLog(macroName, message);
     }
 
-    private void BtnClearLog_Click(object sender, RoutedEventArgs e) => TxtLogConsole.Text = string.Empty;
+    private void BtnClearLog_Click(object sender, RoutedEventArgs e)
+    {
+        _consoleLines.Clear();
+        RenderConsole();
+    }
+
+    private void ConsoleTab_Click(object sender, RoutedEventArgs e)
+    {
+        _consoleFilter = (sender as Button)?.Tag?.ToString() ?? "Logs";
+        foreach (Button button in new[] { BtnConsoleLogs, BtnConsoleEvents, BtnConsoleOcr, BtnConsoleDebug, BtnConsoleHotkeys })
+            button.Foreground = ReferenceEquals(button, sender) ? (Brush)FindResource("AccentBlueBrush") : (Brush)FindResource("SubtextBrush");
+        RenderConsole();
+    }
+
+    private void RenderConsole()
+    {
+        IEnumerable<string> lines = _consoleFilter switch
+        {
+            "Events" => _consoleLines.Where(line => line.Contains("[Scheduler]", StringComparison.OrdinalIgnoreCase)
+                || line.Contains("[Parallel]", StringComparison.OrdinalIgnoreCase)
+                || line.Contains("[Chrome]", StringComparison.OrdinalIgnoreCase)
+                || line.Contains("[Tray]", StringComparison.OrdinalIgnoreCase)),
+            "OCR" => _consoleLines.Where(line => line.Contains("OCR", StringComparison.OrdinalIgnoreCase)
+                || line.Contains("Vision", StringComparison.OrdinalIgnoreCase)
+                || line.Contains("Image", StringComparison.OrdinalIgnoreCase)),
+            "Debug" => _consoleLines.Where(line => line.Contains("DEBUG", StringComparison.OrdinalIgnoreCase)
+                || line.Contains("ERROR", StringComparison.OrdinalIgnoreCase)
+                || line.Contains("CRITICAL", StringComparison.OrdinalIgnoreCase)
+                || line.Contains("StackTrace", StringComparison.OrdinalIgnoreCase)),
+            "Hotkeys" => _consoleLines.Where(line => line.Contains("Hotkey", StringComparison.OrdinalIgnoreCase)),
+            _ => _consoleLines
+        };
+        TxtLogConsole.Text = string.Join(Environment.NewLine, lines);
+    }
 
     private void BtnCopyLog_Click(object sender, RoutedEventArgs e)
     {

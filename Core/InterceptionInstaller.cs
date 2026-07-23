@@ -396,11 +396,11 @@ public static class InterceptionInstaller
     /// </summary>
     public static string GetManualUninstallGuide()
     {
-        return @"═══ HƯỚNG DẪN GỠ INTERCEPTION DRIVER THỦ CÔNG ═══
+        return @"HƯỚNG DẪN GỠ INTERCEPTION DRIVER THỦ CÔNG
 
 Nếu driver gây khoá chuột/phím sau khi restart:
 
-▶ CÁCH 1: Dùng Command Prompt (khuyến nghị)
+CÁCH 1: Dùng Command Prompt (khuyến nghị)
   1. Khởi động lại máy, giữ Shift + nhấn Restart
   2. Chọn: Troubleshoot → Advanced Options → Command Prompt
   3. Gõ lần lượt:
@@ -408,21 +408,21 @@ Nếu driver gây khoá chuột/phím sau khi restart:
      sc delete mouse
   4. Restart bình thường
 
-▶ CÁCH 2: Boot USB Windows PE
+CÁCH 2: Boot USB Windows PE
   1. Boot từ USB cài Windows
   2. Chọn 'Repair your computer' → Command Prompt
   3. Gõ:
      sc delete keyboard
      sc delete mouse
 
-▶ CÁCH 3: Registry Editor (nếu vào được Safe Mode)
+CÁCH 3: Registry Editor (nếu vào được Safe Mode)
   1. Mở regedit
   2. Xoá key:
      HKLM\SYSTEM\CurrentControlSet\Services\keyboard
      HKLM\SYSTEM\CurrentControlSet\Services\mouse
   3. Restart
 
-▶ CÁCH 4: Safe Mode + Device Manager
+CÁCH 4: Safe Mode + Device Manager
   1. Boot Safe Mode (F8 hoặc Shift+Restart)
   2. Mở Device Manager
   3. Tìm 'Interception' trong Keyboards/Mice

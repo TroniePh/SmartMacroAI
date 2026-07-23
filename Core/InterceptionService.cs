@@ -35,7 +35,7 @@ public sealed class InterceptionService : IDisposable
             _ctx = InterceptionDriver.interception_create_context();
             if (_ctx == IntPtr.Zero)
             {
-                System.Diagnostics.Debug.WriteLine("[Interception] ❌ Context null — driver not installed or restart required");
+                System.Diagnostics.Debug.WriteLine("[Interception] Context null — driver not installed or restart required");
                 IsInitialized = false;
                 return false;
             }
@@ -59,18 +59,18 @@ public sealed class InterceptionService : IDisposable
             }
 
             IsInitialized = true;
-            System.Diagnostics.Debug.WriteLine($"[Interception] ✅ Ready — mouse device={_mouseDevice}, key device={_keyDevice}");
+            System.Diagnostics.Debug.WriteLine($"[Interception] Ready — mouse device={_mouseDevice}, key device={_keyDevice}");
             return true;
         }
         catch (DllNotFoundException)
         {
-            System.Diagnostics.Debug.WriteLine("[Interception] ❌ interception.dll not found in app directory");
+            System.Diagnostics.Debug.WriteLine("[Interception] interception.dll not found in app directory");
             IsInitialized = false;
             return false;
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[Interception] ❌ Init exception: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"[Interception] Init exception: {ex.Message}");
             IsInitialized = false;
             return false;
         }

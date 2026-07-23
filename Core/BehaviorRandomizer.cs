@@ -74,7 +74,7 @@ public static class BehaviorRandomizer
         }
         catch (Exception ex)
         {
-            log($"[Anti-Detection] ⚠ BehaviorRandomizer: {ex.Message}");
+            log($"[Anti-Detection] BehaviorRandomizer: {ex.Message}");
         }
     }
 
@@ -107,7 +107,7 @@ public static class BehaviorRandomizer
         }
         catch (Exception ex)
         {
-            log($"[Anti-Detection] ⚠ Scroll: {ex.Message}");
+            log($"[Anti-Detection] Scroll: {ex.Message}");
         }
     }
 }

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/TroniePh/SmartMacroAI/releases/latest"><img src="https://img.shields.io/badge/version-1.6.2-0078D4?style=flat-square" alt="Version"></a>
+  <a href="https://github.com/TroniePh/SmartMacroAI/releases/latest"><img src="https://img.shields.io/badge/version-1.6.3-0078D4?style=flat-square" alt="Version"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%2B-0078D4?style=flat-square&logo=windows" alt="Platform">
   <img src="https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square&logo=dotnet" alt=".NET">
   <img src="https://img.shields.io/badge/language-VI%20%7C%20EN-F7931E?style=flat-square" alt="Language">
@@ -90,8 +90,8 @@ SmartMacroAI is a professional-grade Windows macro automation tool with AI integ
 
 | File | Description |
 |------|-------------|
-| [**SmartMacroAI-v1.6.2-Setup.exe**](https://github.com/TroniePh/SmartMacroAI/releases/latest) | Windows installer (recommended) |
-| [**SmartMacroAI-v1.6.2-win-x64.zip**](https://github.com/TroniePh/SmartMacroAI/releases/latest) | Portable — extract and run |
+| [**SmartMacroAI-v1.6.3-win-x64-Setup.exe**](https://github.com/TroniePh/SmartMacroAI/releases/latest) | Windows installer (recommended) |
+| [**SmartMacroAI-v1.6.3-win-x64.zip**](https://github.com/TroniePh/SmartMacroAI/releases/latest) | Portable — extract and run |
 
 ---
 
@@ -110,7 +110,7 @@ SmartMacroAI is a professional-grade Windows macro automation tool with AI integ
 ## Quick Start
 
 1. Download the latest installer from [Releases](https://github.com/TroniePh/SmartMacroAI/releases/latest)
-2. Run `SmartMacroAI-v1.6.2-Setup.exe` as Administrator
+2. Run `SmartMacroAI-v1.6.3-win-x64-Setup.exe` as Administrator
 3. Launch SmartMacroAI
 4. Click **+ New Macro** — choose a template or start blank
 5. Select your target window → add actions → press **Run** (F5)

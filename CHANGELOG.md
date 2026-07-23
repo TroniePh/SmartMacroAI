@@ -5,6 +5,21 @@ All notable changes to SmartMacroAI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.3] - 2026-07-23
+
+### Added
+- Run one macro across all detected Chrome windows and profiles.
+- Engine smoke checks for repeat, branching, cancellation, image matching, and OCR.
+
+### Changed
+- Rebuilt the desktop workspace as a compact, panel-based interface with responsive controls.
+- Unified Vietnamese UI text and replaced the contact page with a focused Donate page.
+- Improved settings, runtime console, target management, and default window sizing.
+
+### Fixed
+- Preserved the Dashboard control column when the window is resized.
+- Hardened macro execution, driver handling, scheduling, and startup behavior.
+
 ## [1.6.2] - 2026-07-05
 
 ### Fixed

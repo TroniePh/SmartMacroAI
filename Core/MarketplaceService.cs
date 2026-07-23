@@ -26,7 +26,7 @@ public sealed class MarketplaceService
         {
             Timeout = TimeSpan.FromSeconds(15),
         };
-        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("SmartMacroAI/1.6.0");
+        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("SmartMacroAI/1.6.3");
         Directory.CreateDirectory(CacheDir);
     }
 
@@ -223,5 +223,5 @@ public class MarketplaceItem
     public double AverageRating { get; set; }
     public int RatingCount { get; set; }
     public DateTime LastUpdated { get; set; }
-    public string StarDisplay => AverageRating > 0 ? $"⭐ {AverageRating:F1} ({RatingCount})" : "No ratings";
+    public string StarDisplay => AverageRating > 0 ? $"{AverageRating:F1}/5 ({RatingCount})" : "No ratings";
 }

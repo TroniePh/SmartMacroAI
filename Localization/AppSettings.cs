@@ -12,7 +12,7 @@ public sealed class AppSettings
     private static AppSettings? _cached;
     public static AppSettings Instance => _cached ??= Load();
     /// <summary>UI language: "en" or "vi".</summary>
-    public string LanguageCode { get; set; } = "en";
+    public string LanguageCode { get; set; } = "vi";
 
     /// <summary>Minimum template scale for multi-scale match (DPI / resolution drift).</summary>
     public double VisionMatchMinScale { get; set; } = 0.80;

@@ -438,7 +438,7 @@ public sealed class MacroEngine
         // Validate window handle — fail fast with a clear message instead of silent crash
         if (hwnd != IntPtr.Zero && !Win32Api.IsWindow(hwnd))
         {
-            OnLog($"❌ {LanguageManager.GetString("ui_Engine_TargetWindowGone")}");
+            OnLog(LanguageManager.GetString("ui_Engine_TargetWindowGone"));
             return;
         }
 
@@ -618,7 +618,7 @@ public sealed class MacroEngine
     {
         string t = MacroVariableInterpolator.Expand(s ?? "", _runtimeVariables);
         Action<string>? onMissing = key =>
-            OnLog($"    ⚠ {string.Format(LanguageManager.GetString("ui_Engine_VarNotSet"), key)}");
+            OnLog($"    {string.Format(LanguageManager.GetString("ui_Engine_VarNotSet"), key)}");
         for (int round = 0; round < 8; round++)
         {
             string prev = t;
@@ -628,7 +628,7 @@ public sealed class MacroEngine
         }
 
         if (t.Contains("{{") && t.Contains("}}"))
-            OnLog($"  ⚠ Variable expansion may have circular reference: \"{Truncate(t, 60)}\"");
+            OnLog($"  Variable expansion may have circular reference: \"{Truncate(t, 60)}\"");
 
         return _vars.Resolve(t);
     }
@@ -681,7 +681,7 @@ public sealed class MacroEngine
             _currentMacroIteration = i;
 
             string label = infinite ? $"#{i} (infinite)" : $"#{i}/{script.RepeatCount}";
-            OnLog($"── Iteration {label} ──");
+            OnLog($"Iteration {label}");
             IterationStarted?.Invoke(i, script.RepeatCount);
 
             await ExecuteActionsAsync(script.Actions, token).ConfigureAwait(false);
@@ -690,7 +690,7 @@ public sealed class MacroEngine
             bool hasMore = i < totalIterations;
             if (hasMore && script.IntervalMinutes > 0)
             {
-                OnLog($"── Waiting {script.IntervalMinutes} min before next iteration ──");
+                OnLog($"Waiting {script.IntervalMinutes} min before next iteration");
                 await Task.Delay(TimeSpan.FromMinutes(script.IntervalMinutes), token);
             }
         }
@@ -800,7 +800,7 @@ public sealed class MacroEngine
             }
 
             _currentMacroIteration = rowNum;
-            OnLog($"── CSV Row {rowNum}/{total} ── {string.Join(", ", row.Select(kv => $"{kv.Key}={Truncate(kv.Value, 30)}"))}");
+                OnLog($"CSV Row {rowNum}/{total}: {string.Join(", ", row.Select(kv => $"{kv.Key}={Truncate(kv.Value, 30)}"))}");
             IterationStarted?.Invoke(rowNum, total);
             FireVariablesUpdated();
 
@@ -810,14 +810,14 @@ public sealed class MacroEngine
                 _totalRowsDone++;
                 string logLine = $"[{DateTime.Now:HH:mm:ss}] Row {rowNum}/{total} OK";
                 AppendRunLog(logLine);
-                OnLog($"  ✅ Row {rowNum}/{total} done");
+                OnLog($"  Row {rowNum}/{total} done");
             }
             catch (Exception ex) when (skipOnError)
             {
                 _totalRowsDone++;
                 string logLine = $"[{DateTime.Now:HH:mm:ss}] Row {rowNum}/{total} SKIPPED — {ex.Message}";
                 AppendRunLog(logLine);
-                OnLog($"  ⚠ Row {rowNum}/{total} skipped due to error: {ex.Message}");
+                OnLog($"  Row {rowNum}/{total} skipped due to error: {ex.Message}");
                 DataRowCompleted?.Invoke(rowNum, total);
             }
 
@@ -825,7 +825,7 @@ public sealed class MacroEngine
 
             if (rowIdx < total - 1 && script.IntervalMinutes > 0)
             {
-                OnLog($"── Waiting {script.IntervalMinutes} min before next CSV row ──");
+                    OnLog($"Waiting {script.IntervalMinutes} min before next CSV row");
                 await Task.Delay(TimeSpan.FromMinutes(script.IntervalMinutes), token);
             }
         }
@@ -1106,7 +1106,7 @@ public sealed class MacroEngine
                         token).ConfigureAwait(false);
                 }
                 catch (OperationCanceledException) { throw; }
-                catch (Exception ex) { OnLog($"[Anti-Detection] ⚠ {ex.Message}"); }
+                catch (Exception ex) { OnLog($"[Anti-Detection] {ex.Message}"); }
 
                 ActionStarted?.Invoke(action, idx);
 
@@ -1185,7 +1185,7 @@ public sealed class MacroEngine
                         if (string.Equals(setVar.ValueSource, "Clipboard", StringComparison.OrdinalIgnoreCase))
                         {
                             try { resolved = WinForms.Clipboard.GetText() ?? string.Empty; }
-                            catch (Exception ex) { resolved = string.Empty; OnLog($"    ⚠ Clipboard: {ex.Message}"); }
+                            catch (Exception ex) { resolved = string.Empty; OnLog($"    Clipboard: {ex.Message}"); }
                         }
                         else { resolved = ExpandRuntime(setVar.Value); }
 
@@ -1300,7 +1300,7 @@ public sealed class MacroEngine
                 int currentIdx = idx;
                 string actionName = action.DisplayName;
                 string errMsg = $"[{currentIdx}] {actionName}: {ex.Message}";
-                OnLog($"  ❌ {errMsg}");
+                OnLog($"  {errMsg}");
 
                 if (AppSettings.Instance.ScreenshotOnError)
                 {
@@ -1310,7 +1310,7 @@ public sealed class MacroEngine
                     if (screenshotPath != null)
                     {
                         string fileName = Path.GetFileName(screenshotPath);
-                        OnLog($"    📸 Screenshot saved: {fileName}");
+                        OnLog($"    Screenshot saved: {fileName}");
 
                         // Capture screenshot path in run record
                         if (_currentRunRecord != null)
@@ -1318,10 +1318,10 @@ public sealed class MacroEngine
 
                         if (AppSettings.Instance.HasTelegramToken)
                         {
-                            string caption = $"❌ <b>{_currentScript?.Name ?? "Macro"}</b>\n" +
+                            string caption = $"<b>{_currentScript?.Name ?? "Macro"}</b>\n" +
                                 $"{string.Format(LanguageManager.GetString("ui_Engine_TelegramCaptionStep"), currentIdx + 1, actionName)}\n" +
                                 $"{string.Format(LanguageManager.GetString("ui_Engine_TelegramCaptionError"), $"<code>{Truncate(ex.Message, 100)}</code>")}\n" +
-                                $"🕐 {DateTime.Now:HH:mm:ss dd/MM/yyyy}";
+                                $"{DateTime.Now:HH:mm:ss dd/MM/yyyy}";
 
                             _ = Task.Run(async () =>
                             {
@@ -1334,7 +1334,7 @@ public sealed class MacroEngine
                             });
                         }
                     }
-                    else { OnLog("    📸 Screenshot failed (window not accessible)"); }
+                    else { OnLog("    Screenshot failed (window not accessible)"); }
                 }
 
                 OnLog("    → Continuing (ContinueOnError = true)");
@@ -1359,7 +1359,7 @@ public sealed class MacroEngine
         var bounds = new Rectangle(vx, vy, vw, vh);
         if (!bounds.IntersectsWith(region))
         {
-            OnLog($"    ⚠ {string.Format(LanguageManager.GetString("ui_Engine_OcrRegionOutOfBounds"), region)}");
+            OnLog($"    {string.Format(LanguageManager.GetString("ui_Engine_OcrRegionOutOfBounds"), region)}");
             return;
         }
 
@@ -1382,11 +1382,11 @@ public sealed class MacroEngine
         }
         catch (OcrTimeoutException ex)
         {
-            OnLog($"    ⚠ OCR: {ex.Message}");
+            OnLog($"    OCR: {ex.Message}");
         }
         catch (Exception ex)
         {
-            OnLog($"    ⚠ {string.Format(LanguageManager.GetString("ui_Engine_OcrError"), ex.Message)}");
+            OnLog($"    {string.Format(LanguageManager.GetString("ui_Engine_OcrError"), ex.Message)}");
         }
     }
 
@@ -1399,7 +1399,7 @@ public sealed class MacroEngine
 
         if (!Win32Api.IsInsideClientArea(hwnd, click.X, click.Y))
         {
-            OnLog($"  ⚠ ({click.X},{click.Y}) is outside client rect — SKIPPED to prevent misclick");
+            OnLog($"  ({click.X},{click.Y}) is outside client rect — SKIPPED to prevent misclick");
             return;
         }
 
@@ -1780,11 +1780,11 @@ public sealed class MacroEngine
                 }
                 catch (OcrTimeoutException ex)
                 {
-                    OnLog($"    ⚠ OCR timeout: {ex.Message}");
+                    OnLog($"    OCR timeout: {ex.Message}");
                 }
                 catch (Exception ex)
                 {
-                    OnLog($"    ⚠ WaitForOcr error: {ex.Message}");
+                    OnLog($"    WaitForOcr error: {ex.Message}");
                 }
 
                 int step = Math.Min(poll, maxWait - elapsed);
@@ -1831,7 +1831,7 @@ public sealed class MacroEngine
                 }
                 catch (Exception ex)
                 {
-                    OnLog($"    ⚠ WaitForImage vision error: {ex.Message}");
+                    OnLog($"    WaitForImage vision error: {ex.Message}");
                     break;
                 }
 
@@ -1883,11 +1883,16 @@ public sealed class MacroEngine
 
     private async Task ExecuteRepeatAsync(RepeatAction repeat, CancellationToken token)
     {
-        EnsureDesktopTargetBound();
+        bool requiresTarget = !string.IsNullOrWhiteSpace(repeat.BreakIfImagePath)
+            || MacroScriptValidation.ValidateScriptCompatibility(
+                new MacroScript { Actions = repeat.LoopActions }).RequiresDesktopTarget;
+        if (requiresTarget)
+            EnsureDesktopTargetBound();
+
         IntPtr hwnd = _runtimeTargetHwnd;
 
         // FIX 5: HWND liveness check
-        if (!IsTargetValid()) return;
+        if (requiresTarget && !IsTargetValid()) return;
 
         string breakPath = ExpandRuntime(repeat.BreakIfImagePath);
 
@@ -1916,7 +1921,7 @@ public sealed class MacroEngine
                 }
                 catch (Exception ex)
                 {
-                    OnLog($"    ⚠ Repeat break vision error: {ex.Message}");
+                    OnLog($"    Repeat break vision error: {ex.Message}");
                     break;
                 }
             }
@@ -2688,7 +2693,7 @@ public sealed class MacroEngine
         using var bmp = Win32Api.CaptureHiddenWindow(hwnd);
         if (bmp == null)
         {
-            OnLog("  ⚠ IfPixelColor: failed to capture window");
+            OnLog("  IfPixelColor: failed to capture window");
             if (ifPixel.ElseActions.Count > 0)
                 await ExecuteActionsAsync(ifPixel.ElseActions, token);
             return;
@@ -2702,7 +2707,7 @@ public sealed class MacroEngine
         }
         catch
         {
-            OnLog($"  ⚠ IfPixelColor: invalid color format \"{ifPixel.ExpectedColor}\"");
+            OnLog($"  IfPixelColor: invalid color format \"{ifPixel.ExpectedColor}\"");
             if (ifPixel.ElseActions.Count > 0)
                 await ExecuteActionsAsync(ifPixel.ElseActions, token);
             return;
@@ -2748,7 +2753,7 @@ public sealed class MacroEngine
             // ── POINT MODE: check single pixel at (X, Y) ──
             if (ifPixel.X < 0 || ifPixel.Y < 0 || ifPixel.X >= bmp.Width || ifPixel.Y >= bmp.Height)
             {
-                OnLog($"  ⚠ IfPixelColor: ({ifPixel.X},{ifPixel.Y}) out of bounds ({bmp.Width}x{bmp.Height})");
+                OnLog($"  IfPixelColor: ({ifPixel.X},{ifPixel.Y}) out of bounds ({bmp.Width}x{bmp.Height})");
                 if (ifPixel.ElseActions.Count > 0)
                     await ExecuteActionsAsync(ifPixel.ElseActions, token);
                 return;
@@ -2795,7 +2800,7 @@ public sealed class MacroEngine
 
         if (imagePaths.Count == 0)
         {
-            OnLog("  ⚠ IfImageFound: no image paths configured");
+            OnLog("  IfImageFound: no image paths configured");
             if (ifImage.ElseActions.Count > 0)
                 await ExecuteActionsAsync(ifImage.ElseActions, token);
             return;
@@ -2869,7 +2874,7 @@ public sealed class MacroEngine
                 try { match = SearchAllImages(trackConfidence: isLastAttempt); }
                 catch (Exception ex)
                 {
-                    OnLog($"    ⚠ Vision error: {ex.Message}");
+                    OnLog($"    Vision error: {ex.Message}");
                     break;
                 }
 
@@ -2906,7 +2911,7 @@ public sealed class MacroEngine
                 try { match = SearchAllImages(trackConfidence: isLastPoll); }
                 catch (Exception ex)
                 {
-                    OnLog($"    ⚠ Vision error: {ex.Message}");
+                    OnLog($"    Vision error: {ex.Message}");
                     break;
                 }
 
@@ -2965,7 +2970,7 @@ public sealed class MacroEngine
                 // Safety: skip click if coordinates ended up outside client area
                 if (!Win32Api.IsInsideClientArea(hwnd, cx, cy))
                 {
-                    OnLog($"    ⚠ Click target ({cx},{cy}) is outside client rect — SKIPPED");
+                    OnLog($"    Click target ({cx},{cy}) is outside client rect — SKIPPED");
                 }
                 else
                 {                // Route by per-action ClickMode, not global HardwareMode
@@ -3210,7 +3215,7 @@ public sealed class MacroEngine
         }
         catch (Exception ex)
         {
-            OnLog($"    ⚠ OCR error: {ex.Message}");
+            OnLog($"    OCR error: {ex.Message}");
             ocrResult = string.Empty;
         }
 
@@ -3398,7 +3403,7 @@ public sealed class MacroEngine
             }
             catch (Exception ex)
             {
-                OnLog($"  ⚠ Telegram error: {ex.Message}");
+                OnLog($"  Telegram error: {ex.Message}");
             }
         });
 

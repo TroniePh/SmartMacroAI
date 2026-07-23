@@ -113,12 +113,12 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0">
-                                <Button Content="📋 Log" Click="BtnViewLog_Click"
+                                <Button Content="Log" Click="BtnViewLog_Click"
                                         Tag="{Binding}"
                                         Padding="6,3" Margin="2,0"
                                         Background="#45475A" Foreground="#CDD6F4"
                                         BorderThickness="0" Cursor="Hand" FontSize="11"/>
-                                <Button Content="🖼" Click="BtnViewScreenshot_Click"
+                                <Button Content="Ảnh" Click="BtnViewScreenshot_Click"
                                         Tag="{Binding}"
                                         Padding="6,3" Margin="2,0"
                                         Background="#45475A" Foreground="#CDD6F4"

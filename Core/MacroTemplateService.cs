@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using SmartMacroAI.Models;
 
 namespace SmartMacroAI.Core;
@@ -44,12 +45,12 @@ public sealed class MacroTemplateService
     {
         var categories = new List<TemplateCategory>
         {
-            new() { Id = "mmorpg", Name = "MMORPG", Icon = "⚔️" },
-            new() { Id = "moba", Name = "MOBA", Icon = "🎮" },
-            new() { Id = "fps", Name = "FPS", Icon = "🔫" },
-            new() { Id = "idle", Name = "Idle / Clicker", Icon = "🖱️" },
-            new() { Id = "web", Name = "Web Automation", Icon = "🌐" },
-            new() { Id = "general", Name = "General", Icon = "📋" },
+            new() { Id = "mmorpg", Name = "MMORPG" },
+            new() { Id = "moba", Name = "MOBA" },
+            new() { Id = "fps", Name = "FPS" },
+            new() { Id = "idle", Name = "Idle / Clicker" },
+            new() { Id = "web", Name = "Web Automation" },
+            new() { Id = "general", Name = "General" },
         };
         return categories;
     }
@@ -74,6 +75,7 @@ public sealed class MacroTemplateService
                 var template = JsonSerializer.Deserialize<MacroTemplate>(json);
                 if (template is null) continue;
                 template.FilePath = file;
+                SanitizeTemplate(template);
 
                 if (categoryFilter is null || string.Equals(template.Category, categoryFilter, StringComparison.OrdinalIgnoreCase))
                     templates.Add(template);
@@ -103,6 +105,7 @@ public sealed class MacroTemplateService
             string json = File.ReadAllText(templateFilePath);
             var template = JsonSerializer.Deserialize<MacroTemplate>(json);
             if (template is null) return null;
+            SanitizeTemplate(template);
 
             // Convert template to MacroScript
             var script = new MacroScript
@@ -141,6 +144,37 @@ public sealed class MacroTemplateService
             File.WriteAllText(filePath, json);
         }
     }
+
+    private static void SanitizeTemplate(MacroTemplate template)
+    {
+        template.Name = StripDecorativeSymbols(template.Name);
+        SanitizeActions(template.Actions);
+    }
+
+    private static void SanitizeActions(IEnumerable<MacroAction> actions)
+    {
+        foreach (var action in actions)
+        {
+            action.DisplayName = StripDecorativeSymbols(action.DisplayName);
+
+            IEnumerable<List<MacroAction>> nested = action switch
+            {
+                IfImageAction a => [a.ThenActions, a.ElseActions],
+                IfTextAction a => [a.ThenActions, a.ElseActions],
+                IfVariableAction a => [a.ThenActions, a.ElseActions],
+                IfPixelColorAction a => [a.ThenActions, a.ElseActions],
+                RepeatAction a => [a.LoopActions],
+                TryCatchAction a => [a.TryActions, a.CatchActions],
+                _ => []
+            };
+
+            foreach (var children in nested)
+                SanitizeActions(children);
+        }
+    }
+
+    private static string StripDecorativeSymbols(string? value) =>
+        Regex.Replace(value ?? string.Empty, @"[\p{So}\uFE0F\u200D]+", string.Empty).Trim();
 
     private static List<MacroTemplate> GetDefaultTemplates()
     {
@@ -336,7 +370,7 @@ public sealed class MacroTemplateService
             // PoE — Path of Exile Ultimatum Auto
             new MacroTemplate
             {
-                Name = "⚔️ Path of Exile — Ultimatum Auto",
+                Name = "Path of Exile — Ultimatum Auto",
                 Description = "Auto PoE Ultimatum đầy đủ: Flask + Skill + Vision 2 bước (Icon → Accept). Chỉ cần Snip hình và chạy.",
                 Category = "mmorpg",
                 Difficulty = "Advanced",
@@ -346,11 +380,11 @@ public sealed class MacroTemplateService
                 Actions =
                 [
                     // Init flask timer
-                    new SetVariableAction { DisplayName = "⚙️ Init flask_timer", VarName = "flask_timer", Value = "0", Operation = "Set" },
+                    new SetVariableAction { DisplayName = "Init flask_timer", VarName = "flask_timer", Value = "0", Operation = "Set" },
 
                     new RepeatAction
                     {
-                        DisplayName = "🔄 Vòng lặp chính (vô hạn)",
+                        DisplayName = "Vòng lặp chính (vô hạn)",
                         RepeatCount = 0,
                         IntervalMs = 300,
                         LoopActions =
@@ -359,7 +393,7 @@ public sealed class MacroTemplateService
                             new SetVariableAction { DisplayName = "flask_timer++", VarName = "flask_timer", Value = "1", Operation = "Increment" },
                             new IfVariableAction
                             {
-                                DisplayName = "🧪 Flask (mỗi 15 loop ≈ 5s)",
+                                DisplayName = "Flask (mỗi 15 loop ≈ 5s)",
                                 VarName = "flask_timer",
                                 CompareOp = ">=",
                                 Value = "15",
@@ -383,7 +417,7 @@ public sealed class MacroTemplateService
                             // ═══ VISION — Tìm Icon → Click → Đợi → Accept ═══
                             new IfImageAction
                             {
-                                DisplayName = "👁️ Bước 1: Tìm Icon Ultimatum (Snip hình vào đây)",
+                                DisplayName = "Bước 1: Tìm Icon Ultimatum (Snip hình vào đây)",
                                 ImagePath = "",
                                 ImagePaths = [],
                                 Threshold = 0.65,
@@ -394,13 +428,13 @@ public sealed class MacroTemplateService
                                 RandomOffset = 3,
                                 ThenActions =
                                 [
-                                    new LogAction { DisplayName = "📝 Log", Message = "Chọn icon: {{foundImageName}} tại ({{image_x}}, {{image_y}})" },
-                                    new WaitAction { DisplayName = "⏳ Đợi UI Accept hiện", DelayMin = 1500, DelayMax = 2500 },
+                                    new LogAction { DisplayName = "Log", Message = "Chọn icon: {{foundImageName}} tại ({{image_x}}, {{image_y}})" },
+                            new WaitAction { DisplayName = "Đợi UI Accept hiện", DelayMin = 1500, DelayMax = 2500 },
 
                                     // Bước 2: Tìm nút Accept Trial
                                     new IfImageAction
                                     {
-                                        DisplayName = "✅ Bước 2: Tìm nút Accept (Snip hình vào đây)",
+                                        DisplayName = "Bước 2: Tìm nút Accept (Snip hình vào đây)",
                                         ImagePath = "",
                                         ImagePaths = [],
                                         Threshold = 0.60,
@@ -413,12 +447,12 @@ public sealed class MacroTemplateService
                                         RandomOffset = 3,
                                         ThenActions =
                                         [
-                                            new LogAction { DisplayName = "✅ Accepted!", Message = "✅ Accept Trial thành công!" },
-                                            new WaitAction { DisplayName = "⏳ Đợi trial bắt đầu", DelayMin = 3000, DelayMax = 5000 },
+                                            new LogAction { DisplayName = "Accepted", Message = "Accept Trial thành công!" },
+                            new WaitAction { DisplayName = "Đợi trial bắt đầu", DelayMin = 3000, DelayMax = 5000 },
                                         ],
                                         ElseActions =
                                         [
-                                            new LogAction { DisplayName = "⚠️ Timeout", Message = "Không tìm thấy nút Accept sau 8s" },
+                                            new LogAction { DisplayName = "Timeout", Message = "Không tìm thấy nút Accept sau 8s" },
                                         ]
                                     },
                                 ],
@@ -428,14 +462,14 @@ public sealed class MacroTemplateService
                             // ═══ SKILL — đánh quái liên tục ═══
                             new ClickAction
                             {
-                                DisplayName = "⚔️ Main Skill (Right Click giữa màn hình)",
+                                DisplayName = "Main Skill (Right Click giữa màn hình)",
                                 X = 960, Y = 540,
                                 Button = MouseButton.Right,
                                 Mode = ClickMode.Raw,
                             },
                             new WaitAction { DisplayName = "Skill delay", DelayMin = 100, DelayMax = 200 },
 
-                            new KeyPressAction { DisplayName = "🏃 Move Skill (W)", KeyName = "W", VirtualKeyCode = 0x57, HoldDurationMs = 50, InputMode = KeyInputMode.RawInput },
+                            new KeyPressAction { DisplayName = "Move Skill (W)", KeyName = "W", VirtualKeyCode = 0x57, HoldDurationMs = 50, InputMode = KeyInputMode.RawInput },
                             new WaitAction { DisplayName = "Move delay", DelayMin = 200, DelayMax = 400 },
                         ]
                     }
@@ -444,7 +478,7 @@ public sealed class MacroTemplateService
             // Sunflower Land — Web3 Farming Game (browser-based)
             new MacroTemplate
             {
-                Name = "🌻 Sunflower Land — Auto Harvest & Plant",
+                Name = "Sunflower Land — Auto Harvest & Plant",
                 Description = "Tự động thu hoạch và trồng lại cây trong Sunflower Land. Hỗ trợ: harvest plot → plant seed → chờ → lặp lại. Dùng cho browser (Playwright/CloakBrowser).",
                 Category = "idle",
                 Difficulty = "Medium",
@@ -454,12 +488,12 @@ public sealed class MacroTemplateService
                 Actions =
                 [
                     // Mở game (nếu dùng web mode)
-                    new WebNavigateAction { DisplayName = "🌐 Mở Sunflower Land", Url = "https://sunflower-land.com/play" },
-                    new WaitAction { DisplayName = "⏳ Đợi game load", Milliseconds = 5000, DelayMin = 4000, DelayMax = 6000 },
+                    new WebNavigateAction { DisplayName = "Mở Sunflower Land", Url = "https://sunflower-land.com/play" },
+                            new WaitAction { DisplayName = "Đợi game load", Milliseconds = 5000, DelayMin = 4000, DelayMax = 6000 },
 
                     new RepeatAction
                     {
-                        DisplayName = "🔄 Vòng lặp Farm (vô hạn)",
+                        DisplayName = "Vòng lặp Farm (vô hạn)",
                         RepeatCount = 0,
                         IntervalMs = 1000,
                         LoopActions =
@@ -467,7 +501,7 @@ public sealed class MacroTemplateService
                             // ═══ THU HOẠCH — Click từng ô đất ═══
                             new IfImageAction
                             {
-                                DisplayName = "🌾 Tìm cây đã chín (Snip hình cây chín vào đây)",
+                                DisplayName = "Tìm cây đã chín (Snip hình cây chín vào đây)",
                                 ImagePath = "",
                                 ImagePaths = [],
                                 Threshold = 0.70,
@@ -478,13 +512,13 @@ public sealed class MacroTemplateService
                                 RandomOffset = 5,
                                 ThenActions =
                                 [
-                                    new LogAction { DisplayName = "📝 Log harvest", Message = "Thu hoạch tại ({{image_x}}, {{image_y}})" },
-                                    new WaitAction { DisplayName = "⏳ Đợi animation harvest", DelayMin = 800, DelayMax = 1200 },
+                                    new LogAction { DisplayName = "Log harvest", Message = "Thu hoạch tại ({{image_x}}, {{image_y}})" },
+                            new WaitAction { DisplayName = "Đợi animation harvest", DelayMin = 800, DelayMax = 1200 },
 
                                     // Click confirm harvest (nếu có popup)
                                     new IfImageAction
                                     {
-                                        DisplayName = "✅ Tìm nút Harvest/Confirm (Snip nếu có)",
+                                        DisplayName = "Tìm nút Harvest/Confirm (Snip nếu có)",
                                         ImagePath = "",
                                         ImagePaths = [],
                                         Threshold = 0.65,
@@ -502,14 +536,14 @@ public sealed class MacroTemplateService
                                 ],
                                 ElseActions =
                                 [
-                                    new LogAction { DisplayName = "💤 Chưa có cây chín", Message = "Không tìm thấy cây chín — đợi..." },
+                                    new LogAction { DisplayName = "Chưa có cây chín", Message = "Không tìm thấy cây chín — đợi..." },
                                 ]
                             },
 
                             // ═══ TRỒNG LẠI — Click ô đất trống → chọn seed ═══
                             new IfImageAction
                             {
-                                DisplayName = "🟫 Tìm ô đất trống (Snip hình đất trống vào đây)",
+                                DisplayName = "Tìm ô đất trống (Snip hình đất trống vào đây)",
                                 ImagePath = "",
                                 ImagePaths = [],
                                 Threshold = 0.70,
@@ -520,12 +554,12 @@ public sealed class MacroTemplateService
                                 RandomOffset = 3,
                                 ThenActions =
                                 [
-                                    new WaitAction { DisplayName = "⏳ Đợi menu seed mở", DelayMin = 600, DelayMax = 1000 },
+                            new WaitAction { DisplayName = "Đợi menu seed mở", DelayMin = 600, DelayMax = 1000 },
 
                                     // Click chọn loại seed (Sunflower / Potato / Pumpkin...)
                                     new IfImageAction
                                     {
-                                        DisplayName = "🌱 Chọn Seed (Snip hình seed muốn trồng)",
+                                        DisplayName = "Chọn Seed (Snip hình seed muốn trồng)",
                                         ImagePath = "",
                                         ImagePaths = [],
                                         Threshold = 0.65,
@@ -536,12 +570,12 @@ public sealed class MacroTemplateService
                                         RandomOffset = 3,
                                         ThenActions =
                                         [
-                                            new LogAction { DisplayName = "📝 Đã trồng", Message = "Trồng seed tại ({{image_x}}, {{image_y}})" },
+                                            new LogAction { DisplayName = "Đã trồng", Message = "Trồng seed tại ({{image_x}}, {{image_y}})" },
                                             new WaitAction { DisplayName = "Đợi plant animation", DelayMin = 500, DelayMax = 800 },
                                         ],
                                         ElseActions =
                                         [
-                                            new LogAction { DisplayName = "⚠️ Không tìm thấy seed", Message = "Hết seed hoặc không tìm thấy nút seed" },
+                                            new LogAction { DisplayName = "Không tìm thấy seed", Message = "Hết seed hoặc không tìm thấy nút seed" },
                                         ]
                                     },
                                 ],
@@ -551,7 +585,7 @@ public sealed class MacroTemplateService
                             // ═══ ĐỢI — Chờ cây mọc ═══
                             new WaitAction
                             {
-                                DisplayName = "⏰ Đợi trước khi quét lại (30s–60s)",
+                        DisplayName = "Đợi trước khi quét lại (30s–60s)",
                                 Milliseconds = 45000,
                                 DelayMin = 30000,
                                 DelayMax = 60000,
@@ -563,7 +597,7 @@ public sealed class MacroTemplateService
             // ═══ LEGACY TEMPLATES (từ bản gốc, dùng LanguageManager) ═══
             new MacroTemplate
             {
-                Name = "🔐 Auto Login (Web)",
+                Name = "Auto Login (Web)",
                 Description = "Mở browser, điền username/password, click login. Dùng cho web automation.",
                 Category = "web",
                 Difficulty = "Easy",
@@ -572,7 +606,7 @@ public sealed class MacroTemplateService
                 DefaultRepeatCount = 1,
                 Actions =
                 [
-                    new LaunchAndBindAction { DisplayName = "🌐 Mở Browser", Url = "{{url}}", Browser = LaunchBrowserKind.Edge, BindTimeoutMs = 30000, PollIntervalMs = 500 },
+                    new LaunchAndBindAction { DisplayName = "Mở Browser", Url = "{{url}}", Browser = LaunchBrowserKind.Edge, BindTimeoutMs = 30000, PollIntervalMs = 500 },
                     new WaitAction { DisplayName = "Đợi trang load", DelayMin = 2000, DelayMax = 3000 },
                     new WebClickAction { DisplayName = "Click ô Username", CssSelector = "{{username_selector}}" },
                     new WebTypeAction { DisplayName = "Gõ Username", CssSelector = "{{username_selector}}", TextToType = "{{username}}" },
@@ -583,7 +617,7 @@ public sealed class MacroTemplateService
             },
             new MacroTemplate
             {
-                Name = "📊 Auto Fill Form (CSV)",
+                Name = "Auto Fill Form (CSV)",
                 Description = "Điền form web tự động từ dữ liệu CSV. Mỗi dòng CSV = 1 lần điền.",
                 Category = "web",
                 Difficulty = "Medium",
@@ -592,11 +626,11 @@ public sealed class MacroTemplateService
                 DefaultRepeatCount = 1,
                 Actions =
                 [
-                    new LaunchAndBindAction { DisplayName = "🌐 Mở Form", Url = "{{form_url}}", Browser = LaunchBrowserKind.Edge, BindTimeoutMs = 30000 },
+                    new LaunchAndBindAction { DisplayName = "Mở Form", Url = "{{form_url}}", Browser = LaunchBrowserKind.Edge, BindTimeoutMs = 30000 },
                     new WaitAction { DisplayName = "Đợi form load", DelayMin = 2000, DelayMax = 3000 },
                     new RepeatAction
                     {
-                        DisplayName = "🔄 Lặp mỗi dòng CSV",
+                        DisplayName = "Lặp mỗi dòng CSV",
                         RepeatCount = 0,
                         IntervalMs = 1000,
                         LoopActions =
@@ -613,7 +647,7 @@ public sealed class MacroTemplateService
             },
             new MacroTemplate
             {
-                Name = "🔄 Auto Repeat Click",
+                Name = "Auto Repeat Click",
                 Description = "Lặp click tại vị trí cố định. Dùng cho farm, auto-click đơn giản.",
                 Category = "idle",
                 Difficulty = "Easy",
@@ -624,7 +658,7 @@ public sealed class MacroTemplateService
                 [
                     new RepeatAction
                     {
-                        DisplayName = "🔄 Lặp Click",
+                        DisplayName = "Lặp Click",
                         RepeatCount = 10,
                         IntervalMs = 5000,
                         LoopActions =
@@ -637,7 +671,7 @@ public sealed class MacroTemplateService
             },
             new MacroTemplate
             {
-                Name = "🔍 Image Detect & Click",
+                Name = "Image Detect & Click",
                 Description = "Tìm hình ảnh trên cửa sổ, nếu thấy thì click. Lặp vô hạn.",
                 Category = "idle",
                 Difficulty = "Medium",
@@ -648,7 +682,7 @@ public sealed class MacroTemplateService
                 [
                     new RepeatAction
                     {
-                        DisplayName = "🔄 Quét hình liên tục",
+                        DisplayName = "Quét hình liên tục",
                         RepeatCount = 0,
                         IntervalMs = 2000,
                         LoopActions =
@@ -671,7 +705,7 @@ public sealed class MacroTemplateService
             },
             new MacroTemplate
             {
-                Name = "⌨️ Hotkey Automation (Ctrl+S)",
+                Name = "Hotkey Automation (Ctrl+S)",
                 Description = "Tự động bấm tổ hợp phím theo chu kỳ. Ví dụ: Ctrl+S mỗi 3 giây.",
                 Category = "general",
                 Difficulty = "Easy",
@@ -682,7 +716,7 @@ public sealed class MacroTemplateService
                 [
                     new RepeatAction
                     {
-                        DisplayName = "🔄 Lặp phím tắt",
+                        DisplayName = "Lặp phím tắt",
                         RepeatCount = 5,
                         IntervalMs = 3000,
                         LoopActions =
@@ -695,7 +729,7 @@ public sealed class MacroTemplateService
             },
             new MacroTemplate
             {
-                Name = "🎮 Game Skill Rotation",
+                Name = "Game Skill Rotation",
                 Description = "Bấm skill 1-2-3 liên tục cho game. Dùng RawInput để vượt DirectInput.",
                 Category = "mmorpg",
                 Difficulty = "Easy",
@@ -706,7 +740,7 @@ public sealed class MacroTemplateService
                 [
                     new RepeatAction
                     {
-                        DisplayName = "🔄 Lặp Skill",
+                        DisplayName = "Lặp Skill",
                         RepeatCount = 0,
                         IntervalMs = 2000,
                         LoopActions =
@@ -721,10 +755,10 @@ public sealed class MacroTemplateService
                     }
                 ]
             },
-            // 🍁 MapleStory Auto Farm
+            // MapleStory Auto Farm
             new MacroTemplate
             {
-                Name = "🍁 MapleStory Auto Farm",
+                Name = "MapleStory Auto Farm",
                 Description = "Auto farm MapleStory: Buff + HP check + Attack + Move + Loot. Dùng Driver Level mode.",
                 Category = "mmorpg",
                 Difficulty = "Advanced",
@@ -736,7 +770,7 @@ public sealed class MacroTemplateService
                     new SetVariableAction { DisplayName = "Set loop counter", VarName = "loop", Value = "0", Operation = "Set" },
                     new RepeatAction
                     {
-                        DisplayName = "🔄 Main Farm Loop (infinite)",
+                        DisplayName = "Main Farm Loop (infinite)",
                         RepeatCount = 0,
                         IntervalMs = 500,
                         LoopActions =
@@ -750,7 +784,7 @@ public sealed class MacroTemplateService
                                 Value = "30",
                                 ThenActions =
                                 [
-                                    new KeyPressAction { DisplayName = "🛡️ Buff (Page Up)", KeyName = "PageUp", VirtualKeyCode = 0x21, HoldDurationMs = 100, InputMode = KeyInputMode.DriverLevel },
+                                    new KeyPressAction { DisplayName = "Buff (Page Up)", KeyName = "PageUp", VirtualKeyCode = 0x21, HoldDurationMs = 100, InputMode = KeyInputMode.DriverLevel },
                                     new WaitAction { DisplayName = "Wait buff", DelayMin = 800, DelayMax = 1200 },
                                     new SetVariableAction { DisplayName = "Reset loop", VarName = "loop", Value = "0", Operation = "Set" },
                                 ],
@@ -758,24 +792,24 @@ public sealed class MacroTemplateService
                             },
                             new IfPixelColorAction
                             {
-                                DisplayName = "⚠️ IF HP low",
+                                DisplayName = "IF HP low",
                                 X = 100, Y = 580,
                                 ExpectedColor = "#1A1A1A",
                                 Tolerance = 40,
                                 ThenActions =
                                 [
-                                    new KeyPressAction { DisplayName = "💊 HP Pot (Insert)", KeyName = "Insert", VirtualKeyCode = 0x2D, HoldDurationMs = 50, InputMode = KeyInputMode.DriverLevel },
+                                    new KeyPressAction { DisplayName = "HP Pot (Insert)", KeyName = "Insert", VirtualKeyCode = 0x2D, HoldDurationMs = 50, InputMode = KeyInputMode.DriverLevel },
                                     new WaitAction { DisplayName = "Pot cooldown", DelayMin = 200, DelayMax = 400 },
                                 ],
                                 ElseActions = []
                             },
-                            new KeyPressAction { DisplayName = "⚔️ Attack (Ctrl)", KeyName = "LControlKey", VirtualKeyCode = 0xA2, HoldDurationMs = 80, InputMode = KeyInputMode.DriverLevel },
+                            new KeyPressAction { DisplayName = "Attack (Ctrl)", KeyName = "LControlKey", VirtualKeyCode = 0xA2, HoldDurationMs = 80, InputMode = KeyInputMode.DriverLevel },
                             new WaitAction { DisplayName = "Attack delay", DelayMin = 300, DelayMax = 500 },
-                            new KeyPressAction { DisplayName = "⚔️ Skill 1 (A)", KeyName = "A", VirtualKeyCode = 0x41, HoldDurationMs = 80, InputMode = KeyInputMode.DriverLevel },
+                            new KeyPressAction { DisplayName = "Skill 1 (A)", KeyName = "A", VirtualKeyCode = 0x41, HoldDurationMs = 80, InputMode = KeyInputMode.DriverLevel },
                             new WaitAction { DisplayName = "Skill delay", DelayMin = 400, DelayMax = 700 },
-                            new KeyPressAction { DisplayName = "➡️ Move Right", KeyName = "Right", VirtualKeyCode = 0x27, HoldDurationMs = 600, InputMode = KeyInputMode.DriverLevel },
+                            new KeyPressAction { DisplayName = "Move Right", KeyName = "Right", VirtualKeyCode = 0x27, HoldDurationMs = 600, InputMode = KeyInputMode.DriverLevel },
                             new WaitAction { DisplayName = "Move delay", DelayMin = 200, DelayMax = 400 },
-                            new KeyPressAction { DisplayName = "💰 Loot (Z)", KeyName = "Z", VirtualKeyCode = 0x5A, HoldDurationMs = 50, InputMode = KeyInputMode.DriverLevel },
+                            new KeyPressAction { DisplayName = "Loot (Z)", KeyName = "Z", VirtualKeyCode = 0x5A, HoldDurationMs = 50, InputMode = KeyInputMode.DriverLevel },
                             new WaitAction { DisplayName = "Loot delay", DelayMin = 100, DelayMax = 300 },
                         ]
                     }
@@ -800,7 +834,7 @@ public sealed class MacroTemplateService
             // Blank Macro
             new MacroTemplate
             {
-                Name = "📋 Blank Macro",
+                Name = "Blank Macro",
                 Description = "Macro trống — bắt đầu từ đầu, tự thêm action.",
                 Category = "general",
                 Difficulty = "Easy",

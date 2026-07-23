@@ -2,21 +2,40 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:system="clr-namespace:System;assembly=System.Runtime">
 
+    <system:String x:Key="ui_Menu_Edit">Chỉnh sửa</system:String>
+    <system:String x:Key="ui_Menu_View">Xem</system:String>
+    <system:String x:Key="ui_Menu_Tools">Công cụ</system:String>
+    <system:String x:Key="ui_Menu_Help">Trợ giúp</system:String>
+    <system:String x:Key="ui_Menu_Undo">Hoàn tác (Ctrl+Z)</system:String>
+    <system:String x:Key="ui_Menu_Redo">Làm lại (Ctrl+Y)</system:String>
+    <system:String x:Key="ui_Nav_Workspace">Không gian làm việc</system:String>
+    <system:String x:Key="ui_Nav_Scripts">Kịch bản</system:String>
+    <system:String x:Key="ui_Nav_Sessions">Phiên chạy</system:String>
+    <system:String x:Key="ui_Nav_Targets">Cửa sổ đích</system:String>
+    <system:String x:Key="ui_Nav_Validator">Bộ kiểm tra</system:String>
+    <system:String x:Key="ui_Nav_Logs">Nhật ký</system:String>
+    <system:String x:Key="ui_Nav_Events">Sự kiện</system:String>
+    <system:String x:Key="ui_Nav_Debug">Gỡ lỗi</system:String>
+    <system:String x:Key="ui_Nav_Hotkeys">Phím tắt</system:String>
+    <system:String x:Key="ui_SearchWorkspace">Tìm kiếm (Ctrl+F)</system:String>
+    <system:String x:Key="ui_FilterScripts">Lọc kịch bản (Ctrl+Shift+F)</system:String>
+    <system:String x:Key="ui_Properties">Thuộc tính:</system:String>
+
     <system:String x:Key="ui_WindowTitle">SmartMacroAI</system:String>
     <system:String x:Key="ui_Navigation">ĐIỀU HƯỚNG</system:String>
-    <system:String x:Key="ui_Dashboard">Bảng điều khiển</system:String>
+    <system:String x:Key="ui_Dashboard">Không gian làm việc</system:String>
     <system:String x:Key="ui_MacroEditor">Trình soạn macro</system:String>
     <system:String x:Key="ui_ImageRecognition">Nhận dạng hình ảnh</system:String>
     <system:String x:Key="ui_OcrEngine">OCR</system:String>
     <system:String x:Key="ui_StealthManager">Quản lý Stealth</system:String>
     <system:String x:Key="ui_Settings">Cài đặt</system:String>
     <system:String x:Key="ui_About">Giới thiệu</system:String>
-    <system:String x:Key="ui_Donate">Lien he</system:String>
+    <system:String x:Key="ui_Donate">Donate</system:String>
 
     <system:String x:Key="ui_Header_Ready">Sẵn sàng</system:String>
     <system:String x:Key="ui_Header_Running">Đang chạy...</system:String>
     <system:String x:Key="ui_RecordSuffix"> Ghi</system:String>
-    <system:String x:Key="ui_NewMacro">+ Macro mới</system:String>
+    <system:String x:Key="ui_NewMacro">Macro mới</system:String>
 
     <system:String x:Key="ui_Page_Dashboard">Bảng điều khiển</system:String>
     <system:String x:Key="ui_PageSub_Dashboard">Trạm đa nhiệm — chạy nhiều macro đồng thời</system:String>
@@ -36,7 +55,7 @@
     <system:String x:Key="ui_SavedMacros">Macro đã lưu</system:String>
     <system:String x:Key="ui_RunsToday">Chạy hôm nay</system:String>
     <system:String x:Key="ui_ActiveThreads">Luồng hoạt động</system:String>
-    <system:String x:Key="ui_Dashboard_HubTitle">Trạm điều hành đa nhiệm</system:String>
+    <system:String x:Key="ui_Dashboard_HubTitle">Phiên chạy</system:String>
     <system:String x:Key="ui_Dashboard_EmptyHint">Chưa có kịch bản nào. Hãy tạo và lưu macro trong Trình soạn macro.</system:String>
     <system:String x:Key="ui_Dashboard_VariablesTitle">Biến (Variables)</system:String>
     <system:String x:Key="ui_Dashboard_VarName">Tên</system:String>
@@ -62,8 +81,8 @@
     <system:String x:Key="ui_Dashboard_AddVar_SavedStep">Đã thêm bước Gán biến và lưu file.</system:String>
     <system:String x:Key="ui_Dashboard_AddVar_SaveFailed">Không lưu được file kịch bản</system:String>
     <system:String x:Key="ui_Dashboard_AddVar_UnsavedFile">Đã thêm bước Gán biến (kịch bản chưa có file — hãy Lưu macro).</system:String>
-    <system:String x:Key="ui_StopAll">⏹ DỪNG TẤT CẢ</system:String>
-    <system:String x:Key="ui_Refresh">↻ Làm mới</system:String>
+    <system:String x:Key="ui_StopAll">DỪNG TẤT CẢ</system:String>
+    <system:String x:Key="ui_Refresh">Làm mới</system:String>
 
     <system:String x:Key="ui_Col_MacroName">Tên kịch bản</system:String>
     <system:String x:Key="ui_ActionCountFmt">{0} thao tác</system:String>
@@ -80,7 +99,7 @@
     <system:String x:Key="ui_Tooltip_Interval">0 = không giãn cách</system:String>
     <system:String x:Key="ui_Col_Status">Trạng thái</system:String>
     <system:String x:Key="ui_Col_Controls">Điều khiển</system:String>
-    <system:String x:Key="ui_Start">▶ Chạy</system:String>
+    <system:String x:Key="ui_Start">Chạy</system:String>
     <system:String x:Key="ui_Tooltip_DeleteMacro">Xóa kịch bản</system:String>
 
     <system:String x:Key="ui_Status_Ready">Sẵn sàng</system:String>
@@ -104,15 +123,15 @@
     <system:String x:Key="ui_Save">Lưu</system:String>
     <system:String x:Key="ui_Load">Mở</system:String>
     <system:String x:Key="ui_Clear">Xóa</system:String>
-    <system:String x:Key="ui_Run">▶ Chạy</system:String>
-    <system:String x:Key="ui_Stop">⏹ Dừng</system:String>
+    <system:String x:Key="ui_Run">Chạy</system:String>
+    <system:String x:Key="ui_Stop">Dừng</system:String>
     <system:String x:Key="ui_ActionsPanel">Thao tác</system:String>
     <system:String x:Key="ui_Action_Click">Click</system:String>
     <system:String x:Key="ui_Action_TypeText">Gõ chữ</system:String>
     <system:String x:Key="ui_Action_Wait">Chờ</system:String>
     <system:String x:Key="ui_Action_IfImage">NẾU thấy ảnh</system:String>
-    <system:String x:Key="ui_IfImage_ThenLabel">✅ Nếu TÌM THẤY ảnh — thực hiện:</system:String>
-    <system:String x:Key="ui_IfImage_ElseLabel">❌ Nếu KHÔNG tìm thấy ảnh — thực hiện:</system:String>
+    <system:String x:Key="ui_IfImage_ThenLabel">Nếu TÌM THẤY ảnh — thực hiện:</system:String>
+    <system:String x:Key="ui_IfImage_ElseLabel">Nếu KHÔNG tìm thấy ảnh — thực hiện:</system:String>
     <system:String x:Key="ui_Action_IfText">NẾU thấy chữ</system:String>
     <system:String x:Key="ui_Action_WebAction">Thao tác Web</system:String>
     <system:String x:Key="ui_MacroWorkflow">Quy trình macro</system:String>
@@ -123,16 +142,16 @@
     <system:String x:Key="ui_Tooltip_Refresh">Làm mới</system:String>
     <system:String x:Key="ui_Lbl_TemplatePath">ĐƯỜNG DẪN ẢNH MẪU</system:String>
     <system:String x:Key="ui_Browse">Duyệt</system:String>
-    <system:String x:Key="ui_Snip">✂ Cắt ảnh</system:String>
+    <system:String x:Key="ui_Snip">Cắt ảnh</system:String>
     <system:String x:Key="ui_Lbl_Threshold">NGƯỠNG</system:String>
     <system:String x:Key="ui_TestCaptureMatch">Thử chụp &amp; khớp</system:String>
-    <system:String x:Key="ui_Vision_ClickFound">🖱 Click vị trí đã khớp</system:String>
-    <system:String x:Key="ui_Vision_RoiHeader">🔍 Vùng tìm (ROI) — để trống để quét cả cửa sổ</system:String>
+    <system:String x:Key="ui_Vision_ClickFound">Click vị trí đã khớp</system:String>
+    <system:String x:Key="ui_Vision_RoiHeader">Vùng tìm (ROI) — để trống để quét cả cửa sổ</system:String>
     <system:String x:Key="ui_Vision_RoiTipX">Cạnh trái (pixel từ mép trái cửa sổ)</system:String>
     <system:String x:Key="ui_Vision_RoiTipY">Cạnh trên (pixel từ mép trên cửa sổ)</system:String>
     <system:String x:Key="ui_Vision_RoiTipW">Chiều rộng vùng quét</system:String>
     <system:String x:Key="ui_Vision_RoiTipH">Chiều cao vùng quét</system:String>
-    <system:String x:Key="ui_Vision_RoiClear">✕ Xóa</system:String>
+    <system:String x:Key="ui_Vision_RoiClear">Xóa</system:String>
     <system:String x:Key="ui_Vision_RoiClearTip">Xóa ROI — quét cả cửa sổ</system:String>
     <system:String x:Key="ui_Vision_RoiPickTip">Kéo chọn vùng ROI trên màn hình</system:String>
     <system:String x:Key="ui_Result">Kết quả</system:String>
@@ -165,11 +184,11 @@
     <system:String x:Key="ui_Settings_TrayBlurb">Khi ẩn bằng hotkey, ứng dụng thu nhỏ vào khay hệ thống. Nhấp đúp biểu tượng hoặc nhấn phím tắt để hiện lại. Chuột phải để xem menu khẩn cấp.</system:String>
     <system:String x:Key="ui_Settings_TutorialTitle">Hướng dẫn sử dụng</system:String>
     <system:String x:Key="ui_Settings_TutorialBlurb">Xem lại hướng dẫn từng bước cho người mới bắt đầu.</system:String>
-    <system:String x:Key="ui_Settings_RestartTutorial">🔄 Xem lại hướng dẫn</system:String>
+    <system:String x:Key="ui_Settings_RestartTutorial">Xem lại hướng dẫn</system:String>
     <system:String x:Key="ui_Tutorial_Skip">Bỏ qua</system:String>
     <system:String x:Key="ui_Tutorial_Next">Tiếp theo →</system:String>
-    <system:String x:Key="ui_Tutorial_Finish">Hoàn tất ✓</system:String>
-    <system:String x:Key="ui_Settings_Language">Ngôn ngữ / Language</system:String>
+    <system:String x:Key="ui_Tutorial_Finish">Hoàn tất</system:String>
+    <system:String x:Key="ui_Settings_Language">Ngôn ngữ giao diện</system:String>
     <system:String x:Key="ui_Settings_VisionScaleTitle">Nhận dạng ảnh — khoảng tỷ lệ mẫu</system:String>
     <system:String x:Key="ui_Settings_VisionScaleNote">Chỉnh nếu khớp mẫu kém trên màn hình DPI lạ (125%, 150%, …). Macro thử nhiều tỷ lệ giữa min và max.</system:String>
     <system:String x:Key="ui_Settings_VisionScaleMin">Tỷ lệ tối thiểu</system:String>
@@ -208,44 +227,47 @@
     <system:String x:Key="ui_MouseSettings_PreviewTitle">Xem trước đường đi</system:String>
     <system:String x:Key="ui_Toast_MouseSettingsSaved">Đã lưu cài đặt chuột.</system:String>
 
-    <system:String x:Key="ui_About_Tagline">v1.6.0 — Công cụ tự động RPA</system:String>
+    <system:String x:Key="ui_About_Tagline">v1.6.3 — Công cụ tự động RPA</system:String>
     <system:String x:Key="ui_About_Description">Tự động hóa không chiếm chuột/bàn phím vật lý trên Windows 10/11. Dùng Win32 API để gửi click và phím tới cửa sổ nền.</system:String>
     <system:String x:Key="ui_About_TechStack">Công nghệ</system:String>
     <system:String x:Key="ui_About_TechLine">.NET 8.0  |  WPF  |  Win32 API  |  Emgu.CV (OpenCV)  |  Tesseract OCR</system:String>
     <system:String x:Key="ui_About_Credit">Tác giả Phạm Duy - Giải pháp tự động hóa thông minh.</system:String>
     <system:String x:Key="ui_About_Contact">Liên hệ hỗ trợ</system:String>
-    <system:String x:Key="ui_About_CheckUpdates">🔄 Kiểm tra cập nhật</system:String>
+    <system:String x:Key="ui_About_CheckUpdates">Kiểm tra cập nhật</system:String>
     <system:String x:Key="ui_About_UpdatesTitle">Cập nhật phần mềm</system:String>
-    <system:String x:Key="ui_About_CurrentVersion">Phiên bản hiện tại: v1.6.0</system:String>
-    <system:String x:Key="ui_Coffee_Title">☕ Mời cà phê</system:String>
+    <system:String x:Key="ui_About_CurrentVersion">Phiên bản hiện tại: v1.6.3</system:String>
+    <system:String x:Key="ui_Coffee_Title">Ủng hộ tác giả</system:String>
     <system:String x:Key="ui_Coffee_Blurb">Mời tác giả một ly cà phê nếu phần mềm này giúp ích cho bạn!</system:String>
     <system:String x:Key="ui_Bank_Line">MB Bank — PHAM QUOC DUY — 379997999</system:String>
 
-    <!-- Contact Page -->
-    <system:String x:Key="ui_Page_Donate">Lien he</system:String>
-    <system:String x:Key="ui_PageSub_Donate">Nhan trien khai macro, automation rieng va ho tro van hanh</system:String>
-    <system:String x:Key="ui_Donate_Title">Custom automation cho van hanh thuc te</system:String>
-    <system:String x:Key="ui_Donate_Subtitle">Ban public nay dung de demo nang luc san pham. Neu can workflow san xuat, nhieu Chrome profile, OCR/image tuning, hoac script rieng, lien he tac gia de trien khai theo yeu cau.</system:String>
-    <system:String x:Key="ui_Donate_BankTitle">Chuyen khoan / QR</system:String>
-    <system:String x:Key="ui_Donate_BankNote">Quet ma QR bang app ngan hang.
-MB Bank — PHAM QUOC DUY — 379997999</system:String>
-    <system:String x:Key="ui_Donate_PaypalTitle">Lien he truc tiep</system:String>
-    <system:String x:Key="ui_Donate_PaypalNote">Gui yeu cau, anh man hinh app dich va workflow mong muon. Tac gia se review roi lam ban rieng hoac script rieng neu phu hop.</system:String>
-    <system:String x:Key="ui_Donate_CopyPaypal">Copy email</system:String>
-    <system:String x:Key="ui_Donate_Copied">Da copy email!</system:String>
-    <system:String x:Key="ui_Donate_Thanks">SmartMacroAI duoc share public de the hien nang luc code va chat luong san pham. Ban trien khai thuong mai co the tuy bien theo workflow tung khach.</system:String>
+    <!-- Donate Page -->
+    <system:String x:Key="ui_Page_Donate">Donate</system:String>
+    <system:String x:Key="ui_PageSub_Donate">Ủng hộ duy trì và phát triển SmartMacroAI</system:String>
+    <system:String x:Key="ui_Donate_Title">Ủng hộ SmartMacroAI</system:String>
+    <system:String x:Key="ui_Donate_Subtitle">Nếu SmartMacroAI hữu ích, bạn có thể ủng hộ chi phí duy trì và phát triển dự án.</system:String>
+    <system:String x:Key="ui_Donate_BankTitle">Chuyển khoản ngân hàng</system:String>
+    <system:String x:Key="ui_Donate_BankName">Ngân hàng: MB Bank</system:String>
+    <system:String x:Key="ui_Donate_AccountName">Chủ tài khoản: PHAM QUOC DUY</system:String>
+    <system:String x:Key="ui_Donate_AccountNumber">Số tài khoản: 379997999</system:String>
+    <system:String x:Key="ui_Donate_BankNote">Quét mã QR bằng ứng dụng ngân hàng để ủng hộ.</system:String>
+    <system:String x:Key="ui_PublicDemoBadge">Bản demo</system:String>
 
-    <system:String x:Key="ui_StopAllMacros">⏹ DỪNG TẤT CẢ MACRO</system:String>
+    <system:String x:Key="ui_StopAllMacros">DỪNG TẤT CẢ MACRO</system:String>
     <system:String x:Key="ui_ProcessBar_Fmt">Đang chạy: {0} macro  |  Đã ẩn: {1} cửa sổ</system:String>
     <system:String x:Key="ui_LogConsole">NHẬT KÝ</system:String>
     <system:String x:Key="ui_Log_Clear">Xóa</system:String>
+    <system:String x:Key="ui_Console_Logs">Nhật ký</system:String>
+    <system:String x:Key="ui_Console_Events">Sự kiện</system:String>
+    <system:String x:Key="ui_Console_Ocr">OCR</system:String>
+    <system:String x:Key="ui_Console_Debug">Gỡ lỗi</system:String>
+    <system:String x:Key="ui_Console_Hotkeys">Phím tắt</system:String>
 
-    <system:String x:Key="ui_Footer_Runtime">SmartMacroAI v1.6.0</system:String>
+    <system:String x:Key="ui_Footer_Runtime">SmartMacroAI v1.6.3</system:String>
     <system:String x:Key="ui_Footer_DotNet">.NET 8.0</system:String>
     <system:String x:Key="ui_Footer_Sep"> | </system:String>
     <system:String x:Key="ui_Footer_Credit">Tác giả Phạm Duy - Giải pháp tự động hóa thông minh.</system:String>
 
-    <system:String x:Key="ui_About_HelpLink">📖 Hướng dẫn sử dụng</system:String>
+    <system:String x:Key="ui_About_HelpLink">Hướng dẫn sử dụng</system:String>
     <system:String x:Key="ui_About_HelpUrl">https://docs.google.com/document/d/1fPH10XH0uxDuGzSnO5pvFBh7JTf1s2yY6jHQ30CM8Cs/edit?usp=sharing</system:String>
 
     <system:String x:Key="ui_Toast_SelectHotkeys">Vui lòng chọn đủ các ô phím tắt.</system:String>
@@ -257,8 +279,8 @@ MB Bank — PHAM QUOC DUY — 379997999</system:String>
     <!-- Data CSV Tab -->
     <system:String x:Key="ui_Settings_DataCSV_Title">Thực thi CSV theo dòng</system:String>
     <system:String x:Key="ui_Settings_DataCSV_Subtitle">Tải file CSV hoặc TXT (phân cách bằng |) để chạy macro mỗi dòng. Tiêu đề cột trở thành biến {{tên}}.</system:String>
-    <system:String x:Key="ui_Settings_DataCSV_LoadButton">📂 Tải file CSV/TXT</system:String>
-    <system:String x:Key="ui_Settings_DataCSV_ClearButton">🗑 Xóa</system:String>
+    <system:String x:Key="ui_Settings_DataCSV_LoadButton">Tải file CSV/TXT</system:String>
+    <system:String x:Key="ui_Settings_DataCSV_ClearButton">Xóa</system:String>
     <system:String x:Key="ui_Settings_DataCSV_SkipOnError">Bỏ qua dòng bị lỗi và tiếp tục chạy</system:String>
     <system:String x:Key="ui_Settings_DataCSV_SkipDesc">Khi bỏ chọn, macro dừng hẳn khi gặp lỗi. Khi tích, dòng lỗi được ghi log và bỏ qua.</system:String>
     <system:String x:Key="ui_Settings_DataCSV_HowToUse">Hướng dẫn sử dụng:</system:String>
@@ -273,13 +295,13 @@ MB Bank — PHAM QUOC DUY — 379997999</system:String>
     <system:String x:Key="ui_Settings_Telegram_Subtitle">Lưu Bot Token và Chat ID mặc định để dùng nhanh trong action Gửi Telegram. Không cần nhập lại mỗi lần thêm action.</system:String>
     <system:String x:Key="ui_Settings_Telegram_TokenLabel">Bot Token mặc định</system:String>
     <system:String x:Key="ui_Settings_Telegram_ChatIdLabel">Chat ID mặc định</system:String>
-    <system:String x:Key="ui_Settings_Telegram_SaveButton">💾 Lưu Telegram</system:String>
+    <system:String x:Key="ui_Settings_Telegram_SaveButton">Lưu Telegram</system:String>
     <system:String x:Key="ui_Settings_Telegram_HowToTitle">Hướng dẫn lấy thông tin</system:String>
     <system:String x:Key="ui_Settings_Telegram_Step1">1. Bot Token: Mở Telegram, tìm @BotFather → gửi /newbot → đặt tên bot → nhận token</system:String>
     <system:String x:Key="ui_Settings_Telegram_Step2">2. Chat ID: Thêm bot vào nhóm/channel → gửi /start → truy cập t.me/getidsbot để lấy Chat ID</system:String>
     <system:String x:Key="ui_Settings_Telegram_Step3">3. Proxy: Nếu cần proxy, nhập vào trường Proxy trong AdsPower Profile hoặc dùng system proxy.</system:String>
     <system:String x:Key="ui_Settings_Telegram_TestTitle">Gửi thử nhanh</system:String>
-    <system:String x:Key="ui_Settings_Telegram_TestButton">📨 Gửi thử Telegram ngay</system:String>
+    <system:String x:Key="ui_Settings_Telegram_TestButton">Gửi thử Telegram ngay</system:String>
     <system:String x:Key="ui_Settings_Telegram_TestDesc">Gửi tin nhắn test "SmartMacroAI kết nối thành công!" đến Chat ID đã lưu. Mỗi tin nhắn ghi kèm tên máy tính [PC: ...].</system:String>
 
     <!-- Driver Install Dialog -->
@@ -294,7 +316,7 @@ MB Bank — PHAM QUOC DUY — 379997999</system:String>
     <system:String x:Key="ui_Drv_Feat2">Cần quyền Administrator (Windows sẽ hỏi 1 lần)</system:String>
     <system:String x:Key="ui_Drv_Feat3">Cần khởi động lại máy sau khi cài</system:String>
     <system:String x:Key="ui_Drv_Compat">Tương thích: MapleStory, PUBG, và các game có HackShield / EasyAntiCheat</system:String>
-    <system:String x:Key="ui_Drv_AmdNote">⚠️ Lưu ý chip AMD Ryzen: Nếu sau khi cài driver máy bị treo chuột/bàn phím, hãy khởi động vào Safe Mode và chạy lệnh: sc delete keyboard &amp; sc delete mouse — rồi restart lại. Hoặc bấm "Gỡ driver" trong Cài đặt.</system:String>
+    <system:String x:Key="ui_Drv_AmdNote">Lưu ý chip AMD Ryzen: Nếu sau khi cài driver máy bị treo chuột/bàn phím, hãy khởi động vào Safe Mode và chạy lệnh: sc delete keyboard &amp; sc delete mouse — rồi restart lại. Hoặc bấm "Gỡ driver" trong Cài đặt.</system:String>
     <system:String x:Key="ui_Drv_FreezeWarning">Phát hiện Interception driver có thể đang gây lỗi.
 Driver Level mode đã bị tắt tự động.
 
@@ -302,9 +324,9 @@ Nếu chuột/bàn phím bị treo, vào Cài đặt → Driver → Gỡ driver.
 Người dùng AMD Ryzen: khởi động vào Safe Mode và chạy:
 sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Drv_LaterBtn">Để sau</system:String>
-    <system:String x:Key="ui_Drv_InstallBtn">⚡ Cài đặt ngay</system:String>
-    <system:String x:Key="ui_Drv_UninstallBtn">🗑 Gỡ driver</system:String>
-    <system:String x:Key="ui_Drv_ManualGuideBtn">📋 Hướng dẫn gỡ thủ công</system:String>
+    <system:String x:Key="ui_Drv_InstallBtn">Cài đặt ngay</system:String>
+    <system:String x:Key="ui_Drv_UninstallBtn">Gỡ driver</system:String>
+    <system:String x:Key="ui_Drv_ManualGuideBtn">Hướng dẫn gỡ thủ công</system:String>
     <system:String x:Key="ui_Drv_NotInstalled">Driver chưa được cài đặt.</system:String>
     <system:String x:Key="ui_Drv_Uninstalling">Đang gỡ cài đặt driver...</system:String>
     <system:String x:Key="ui_Drv_UninstallSuccess">Đã gỡ driver thành công. Cần restart để hoàn tất.</system:String>
@@ -324,21 +346,21 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_CoordPicker_Instruction">Di chuyển chuột đến vị trí cần lấy tọa độ. Nhấp chuột trái để xác nhận. ESC để hủy.</system:String>
 
     <!-- Log Window -->
-    <system:String x:Key="ui_LogWin_Title">📋 Nhật ký — SmartMacroAI</system:String>
-    <system:String x:Key="ui_LogWin_ClearBtn">🗑 Xóa log</system:String>
-    <system:String x:Key="ui_LogWin_SaveBtn">💾 Lưu .txt</system:String>
+    <system:String x:Key="ui_LogWin_Title">Nhật ký — SmartMacroAI</system:String>
+    <system:String x:Key="ui_LogWin_ClearBtn">Xóa log</system:String>
+    <system:String x:Key="ui_LogWin_SaveBtn">Lưu .txt</system:String>
     <system:String x:Key="ui_LogWin_AutoScroll">Tự cuộn</system:String>
     <system:String x:Key="ui_LogWin_LineCount">{0} dòng</system:String>
 
     <!-- Macro Lock Dialog -->
-    <system:String x:Key="ui_Lock_Title">🔒 Khóa Macro</system:String>
-    <system:String x:Key="ui_Lock_Header">🔒 Đặt mật khẩu khóa macro</system:String>
+    <system:String x:Key="ui_Lock_Title">Khóa Macro</system:String>
+    <system:String x:Key="ui_Lock_Header">Đặt mật khẩu khóa macro</system:String>
     <system:String x:Key="ui_Lock_NewPwd">Mật khẩu mới:</system:String>
     <system:String x:Key="ui_Lock_ConfirmPwd">Xác nhận mật khẩu:</system:String>
     <system:String x:Key="ui_Lock_RemoveBtn">Xóa khóa</system:String>
 
     <!-- Password Dialog -->
-    <system:String x:Key="ui_Pwd_Title">🔑 Nhập mật khẩu</system:String>
+    <system:String x:Key="ui_Pwd_Title">Nhập mật khẩu</system:String>
     <system:String x:Key="ui_Pwd_Prompt">Nhập mật khẩu để tiếp tục:</system:String>
     <system:String x:Key="ui_ConfirmBtn">Xác nhận</system:String>
 
@@ -351,20 +373,20 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Rename_Prompt">Tên macro mới</system:String>
 
     <!-- Run History Dialog -->
-    <system:String x:Key="ui_History_Title">📊 Lịch sử chạy</system:String>
-    <system:String x:Key="ui_History_Header">📊 Lịch sử chạy macro</system:String>
+    <system:String x:Key="ui_History_Title">Lịch sử chạy</system:String>
+    <system:String x:Key="ui_History_Header">Lịch sử chạy macro</system:String>
     <system:String x:Key="ui_History_Result">Kết quả</system:String>
     <system:String x:Key="ui_History_Time">Thời gian</system:String>
     <system:String x:Key="ui_History_MacroName">Tên macro</system:String>
     <system:String x:Key="ui_History_Duration">Thời lượng</system:String>
     <system:String x:Key="ui_History_Steps">Bước</system:String>
     <system:String x:Key="ui_History_Details">Chi tiết</system:String>
-    <system:String x:Key="ui_History_ClearBtn">🗑 Xóa lịch sử</system:String>
-    <system:String x:Key="ui_History_LogPreview">📋 Log xem trước</system:String>
+    <system:String x:Key="ui_History_ClearBtn">Xóa lịch sử</system:String>
+    <system:String x:Key="ui_History_LogPreview">Log xem trước</system:String>
 
     <!-- Schedule Edit Dialog -->
-    <system:String x:Key="ui_Schedule_Title">⏰ Đặt lịch chạy</system:String>
-    <system:String x:Key="ui_Schedule_Header">⏰ Đặt lịch chạy tự động</system:String>
+    <system:String x:Key="ui_Schedule_Title">Đặt lịch chạy</system:String>
+    <system:String x:Key="ui_Schedule_Header">Đặt lịch chạy tự động</system:String>
     <system:String x:Key="ui_Schedule_Enable">Bật lịch chạy tự động</system:String>
     <system:String x:Key="ui_Schedule_Mode">CHẾ ĐỘ</system:String>
     <system:String x:Key="ui_Schedule_Daily">Hàng ngày</system:String>
@@ -374,7 +396,7 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Schedule_DailyTime">GIỜ CHẠY (HẰNG NGÀY)</system:String>
     <system:String x:Key="ui_Schedule_IntervalLabel">LẶP LẠI MỖI (PHÚT)</system:String>
     <system:String x:Key="ui_Schedule_Minutes">phút</system:String>
-    <system:String x:Key="ui_Schedule_SaveBtn">💾 Lưu lịch</system:String>
+    <system:String x:Key="ui_Schedule_SaveBtn">Lưu lịch</system:String>
 
     <!-- Snipping Tool -->
     <system:String x:Key="ui_Snip_Title">Cắt vùng</system:String>
@@ -382,27 +404,27 @@ sc delete keyboard &amp; sc delete mouse</system:String>
 
     <!-- Template Picker Dialog -->
     <system:String x:Key="ui_Template_Title">Chọn mẫu kịch bản</system:String>
-    <system:String x:Key="ui_Template_Header">📋 Chọn mẫu kịch bản</system:String>
+    <system:String x:Key="ui_Template_Header">Chọn mẫu kịch bản</system:String>
     <system:String x:Key="ui_Template_Category">Danh mục:</system:String>
     <system:String x:Key="ui_Template_Choose">Chọn</system:String>
     <system:String x:Key="ui_Template_Blank">Bỏ qua (macro trống)</system:String>
 
     <!-- MainWindow: File Menu -->
-    <system:String x:Key="ui_Menu_File">File</system:String>
-    <system:String x:Key="ui_Menu_NewMacro">📄 Macro mới</system:String>
-    <system:String x:Key="ui_Menu_OpenMacro">📂 Mở macro</system:String>
-    <system:String x:Key="ui_Menu_SaveMacro">💾 Lưu macro</system:String>
-    <system:String x:Key="ui_Menu_Share">📤 Chia sẻ kịch bản (Copy mã SMA-)</system:String>
-    <system:String x:Key="ui_Menu_Import">📥 Nhập từ mã SMA-</system:String>
+    <system:String x:Key="ui_Menu_File">Tệp</system:String>
+    <system:String x:Key="ui_Menu_NewMacro">Macro mới</system:String>
+    <system:String x:Key="ui_Menu_OpenMacro">Mở macro</system:String>
+    <system:String x:Key="ui_Menu_SaveMacro">Lưu macro</system:String>
+    <system:String x:Key="ui_Menu_Share">Chia sẻ kịch bản (Copy mã SMA-)</system:String>
+    <system:String x:Key="ui_Menu_Import">Nhập từ mã SMA-</system:String>
 
     <!-- MainWindow: Notifications -->
     <system:String x:Key="ui_Notification_Btn">Thông báo</system:String>
-    <system:String x:Key="ui_Notification_Header">🔔 Thông báo</system:String>
+    <system:String x:Key="ui_Notification_Header">Thông báo</system:String>
     <system:String x:Key="ui_Notification_MarkAll">Đọc tất cả</system:String>
     <system:String x:Key="ui_Notification_ClearAll">Xóa tất cả thông báo</system:String>
 
     <!-- MainWindow: Dashboard -->
-    <system:String x:Key="ui_Dash_ProfileName">Profile Manager</system:String>
+    <system:String x:Key="ui_Dash_ProfileName">Hồ sơ Chrome</system:String>
     <system:String x:Key="ui_Dash_History">Lịch sử</system:String>
     <system:String x:Key="ui_Dash_ScheduledFmt">{0} macro đã lên lịch</system:String>
     <system:String x:Key="ui_Dash_RunningFmt">{0} macro đang chạy</system:String>
@@ -415,6 +437,7 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Dash_Col_Name">Tên kịch bản</system:String>
     <system:String x:Key="ui_Dash_Col_Target">Cửa sổ mục tiêu</system:String>
     <system:String x:Key="ui_Dash_Col_Mode">Chế độ</system:String>
+    <system:String x:Key="ui_Dash_Col_Stealth">Ẩn tự động hóa</system:String>
     <system:String x:Key="ui_Dash_Col_Repeat">Lặp / Giãn(phút)</system:String>
     <system:String x:Key="ui_Dash_Col_Status">Trạng thái</system:String>
     <system:String x:Key="ui_Dash_Col_Controls">Điều khiển</system:String>
@@ -427,6 +450,21 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Dash_RunBtn">Chạy</system:String>
     <system:String x:Key="ui_Dash_StopBtn">Dừng</system:String>
     <system:String x:Key="ui_Dash_EditBtn">Sửa</system:String>
+    <system:String x:Key="ui_More">Thêm</system:String>
+    <system:String x:Key="ui_ScriptExplorer">Kịch bản</system:String>
+    <system:String x:Key="ui_Inspector">Bộ kiểm tra</system:String>
+    <system:String x:Key="ui_Inspector_Runtime">Phiên chạy</system:String>
+    <system:String x:Key="ui_Inspector_Status">Trạng thái</system:String>
+    <system:String x:Key="ui_Inspector_Target">Cửa sổ đích</system:String>
+    <system:String x:Key="ui_Inspector_Schedule">Lịch chạy</system:String>
+    <system:String x:Key="ui_Inspector_Options">Tùy chọn</system:String>
+    <system:String x:Key="ui_Inspector_Actions">Thao tác nhanh</system:String>
+    <system:String x:Key="ui_Dash_Schedule">Lịch chạy</system:String>
+    <system:String x:Key="ui_Dash_TooltipIdentify">Nhận diện cửa sổ</system:String>
+    <system:String x:Key="ui_Dash_RunChrome">Chạy trên Chrome</system:String>
+    <system:String x:Key="ui_Dash_RunSelected">Chạy mục đã chọn</system:String>
+    <system:String x:Key="ui_Dash_RunChromeTip">Chạy kịch bản đã chọn trên toàn bộ cửa sổ Chrome</system:String>
+    <system:String x:Key="ui_Dash_RunSelectedTip">Chạy song song các kịch bản đã đánh dấu</system:String>
 
     <!-- MainWindow: Macro Editor Actions -->
     <system:String x:Key="ui_Action_KeyPress">Nhấn phím</system:String>
@@ -456,7 +494,7 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Profile_Col_Status">Trạng thái</system:String>
 
     <!-- MainWindow: Settings - Screenshot -->
-    <system:String x:Key="ui_Settings_Screenshot">📸 Chụp màn hình tự động khi macro lỗi</system:String>
+    <system:String x:Key="ui_Settings_Screenshot">Chụp màn hình tự động khi macro lỗi</system:String>
     <system:String x:Key="ui_Settings_ScreenshotDesc">Ảnh lỗi lưu tại: logs/errors/ và gửi kèm Telegram (nếu bật)</system:String>
 
     <!-- MainWindow: Settings - Tabs -->
@@ -464,14 +502,14 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Settings_Tab_Telegram">Telegram</system:String>
     <system:String x:Key="ui_Settings_Tab_Driver">Driver</system:String>
     <system:String x:Key="ui_Drv_StatusChecking">Đang kiểm tra...</system:String>
-    <system:String x:Key="ui_Drv_StatusInstalled">✅ Driver đã cài đặt — sẵn sàng sử dụng</system:String>
-    <system:String x:Key="ui_Drv_StatusNotInstalled">❌ Driver chưa cài đặt</system:String>
+    <system:String x:Key="ui_Drv_StatusInstalled">Driver đã cài đặt — sẵn sàng sử dụng</system:String>
+    <system:String x:Key="ui_Drv_StatusNotInstalled">Driver chưa cài đặt</system:String>
 
     <!-- MainWindow: Help -->
-    <system:String x:Key="ui_About_HelpDesc">📖 Hướng dẫn sử dụng chi tiết</system:String>
+    <system:String x:Key="ui_About_HelpDesc">Hướng dẫn sử dụng chi tiết</system:String>
 
     <!-- MainWindow: Log Console -->
-    <system:String x:Key="ui_Log_CopyBtn">📋 Copy Log</system:String>
+    <system:String x:Key="ui_Log_CopyBtn">Sao chép</system:String>
     <system:String x:Key="ui_Log_TooltipCopy">Copy toàn bộ log ra clipboard</system:String>
 
     <!-- Code-behind messages -->
@@ -489,14 +527,14 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Msg_GameDetectTitle">Phát hiện Game — Cài Driver?</system:String>
     <system:String x:Key="ui_Msg_UpdateAvailable">Đã có bản cập nhật mới.</system:String>
     <system:String x:Key="ui_Msg_UpdateTitle">SmartMacroAI — Cập nhật mới</system:String>
-    <system:String x:Key="ui_Msg_UpToDate">✅ Bạn đang dùng phiên bản mới nhất.</system:String>
+    <system:String x:Key="ui_Msg_UpToDate">Bạn đang dùng phiên bản mới nhất.</system:String>
     <system:String x:Key="ui_Msg_UpToDateTitle">SmartMacroAI — Kiểm tra cập nhật</system:String>
     <system:String x:Key="ui_Msg_UpdateError">Không thể kiểm tra cập nhật.</system:String>
     <system:String x:Key="ui_Msg_UpdateErrorTitle">SmartMacroAI — Lỗi kết nối</system:String>
     <system:String x:Key="ui_Msg_LogEmpty">Log trống.</system:String>
     <system:String x:Key="ui_Msg_CopyLogTitle">Copy Log</system:String>
     <system:String x:Key="ui_Msg_CopyFailed">Không thể copy:</system:String>
-    <system:String x:Key="ui_Msg_Copied">✅ Đã copy!</system:String>
+    <system:String x:Key="ui_Msg_Copied">Đã copy!</system:String>
     <system:String x:Key="ui_Msg_InvalidHour">Giờ không hợp lệ (0-23).</system:String>
     <system:String x:Key="ui_Msg_InvalidMinute">Phút không hợp lệ (0-59).</system:String>
     <system:String x:Key="ui_Msg_InvalidInterval">Số phút phải >= 1.</system:String>
@@ -531,8 +569,8 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_ActionEdit_MouseMiddle">Giữa</system:String>
     <system:String x:Key="ui_ActionEdit_TypeContent">Nội dung gõ</system:String>
     <system:String x:Key="ui_ActionEdit_InputMethod">Cách nhập:</system:String>
-    <system:String x:Key="ui_ActionEdit_Clipboard">📋 Dán từ clipboard (Khuyến nghị cho tiếng Việt/Unikey)</system:String>
-    <system:String x:Key="ui_ActionEdit_WmChar">⌨ Gõ từng ký tự qua WM_CHAR</system:String>
+    <system:String x:Key="ui_ActionEdit_Clipboard">Dán từ clipboard (Khuyến nghị cho tiếng Việt/Unikey)</system:String>
+    <system:String x:Key="ui_ActionEdit_WmChar">Gõ từng ký tự qua WM_CHAR</system:String>
     <system:String x:Key="ui_ActionEdit_KeyDelay">Độ trễ mỗi ký tự (ms, chỉ WM_CHAR)</system:String>
     <system:String x:Key="ui_ActionEdit_KeyDelayHint">Nếu dùng "Dán clipboard": bỏ trống hoặc để 0. Nếu dùng "WM_CHAR": nhập số ms (vd: 30).</system:String>
     <system:String x:Key="ui_ActionEdit_WaitFixed">Thời gian chờ cố định (ms)</system:String>
@@ -558,7 +596,7 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_ActionEdit_MatchThreshold">Ngưỡng khớp</system:String>
     <system:String x:Key="ui_ActionEdit_ClickOnFound">Tự nhấp vào tâm ảnh khi tìm thấy</system:String>
     <system:String x:Key="ui_ActionEdit_RandomOffset">Độ lệch ngẫu nhiên (px)</system:String>
-    <system:String x:Key="ui_ActionEdit_RetryUntilFound">🔄 Lặp lại tìm cho đến khi thấy (Retry until found)</system:String>
+    <system:String x:Key="ui_ActionEdit_RetryUntilFound">Lặp lại tìm cho đến khi thấy (Retry until found)</system:String>
     <system:String x:Key="ui_ActionEdit_RetryHint">RetryUntilFound: macro tiếp tục tìm lại ảnh trong vòng lặp cho đến khi thấy, rồi mới chạy Then. Nếu MaxRetryCount > 0 và đạt giới hạn → chạy Else.</system:String>
     <system:String x:Key="ui_ActionEdit_OcrText">Chuỗi cần nhận dạng</system:String>
     <system:String x:Key="ui_ActionEdit_IgnoreCase">Không phân biệt hoa thường</system:String>
@@ -605,34 +643,34 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_ActionEdit_WaitChild">Chờ macro con chạy xong (bỏ chọn = chạy song song)</system:String>
     <system:String x:Key="ui_ActionEdit_CallMacroHint">Khi "Truyền biến" được bật, các biến {{username}}, {{password}} từ CSV của macro cha sẽ được chuyển sang macro con. Macro con có thể dùng các biến này bình thường.</system:String>
     <system:String x:Key="ui_ActionEdit_Browse">Chọn...</system:String>
-    <system:String x:Key="ui_ActionEdit_PickCoord">📍 Lấy tọa độ</system:String>
-    <system:String x:Key="ui_ActionEdit_TelegramTestMsg">✅ SmartMacroAI kết nối thành công!</system:String>
+    <system:String x:Key="ui_ActionEdit_PickCoord">Lấy tọa độ</system:String>
+    <system:String x:Key="ui_ActionEdit_TelegramTestMsg">SmartMacroAI kết nối thành công!</system:String>
     <system:String x:Key="ui_ActionEdit_SendingTest">[Telegram] Đang gửi tin nhắn test...</system:String>
-    <system:String x:Key="ui_ActionEdit_RoiHeader">🔍 Vùng tìm (ROI) — tuỳ chọn, để trống = toàn cửa sổ</system:String>
+    <system:String x:Key="ui_ActionEdit_RoiHeader">Vùng tìm (ROI) — tuỳ chọn, để trống = toàn cửa sổ</system:String>
     <system:String x:Key="ui_ActionEdit_RoiX">X</system:String>
     <system:String x:Key="ui_ActionEdit_RoiY">Y</system:String>
     <system:String x:Key="ui_ActionEdit_RoiW">Rộng</system:String>
     <system:String x:Key="ui_ActionEdit_RoiH">Cao</system:String>
     <system:String x:Key="ui_ActionEdit_KeyPressLabel">Phím cần nhấn</system:String>
     <system:String x:Key="ui_ActionEdit_KeyPressPlaceholder">Nhấp vào đây và nhấn 1 phím...</system:String>
-    <system:String x:Key="ui_ActionEdit_ClearBtn">✕ Xóa</system:String>
+    <system:String x:Key="ui_ActionEdit_ClearBtn">Xóa</system:String>
     <system:String x:Key="ui_ActionEdit_HoldMs">Giữ phím (ms):</system:String>
     <system:String x:Key="ui_ActionEdit_KeyPressHint">Nhấn phím nóng hoặc phím thường (F1–F24, Ctrl, Alt, Shift, Enter…). Không dùng cho chuỗi văn bản — dùng "Gõ chữ (Type)" thay thế.</system:String>
     <system:String x:Key="ui_ActionEdit_KeySendMode">Chế độ gửi phím:</system:String>
     <system:String x:Key="ui_ActionEdit_AutoStealth">Tự động / Stealth (PostMessage)</system:String>
     <system:String x:Key="ui_ActionEdit_SendInputTip">Dùng SendInput cho Discord, trình duyệt Chromium, Electron, Unity. Cần cửa sổ ở foreground.</system:String>
     <system:String x:Key="ui_ActionEdit_RawInputTip">SendInput với scan code thuần cho game DirectX và Anti-Cheat. Cần cửa sổ ở foreground.</system:String>
-    <system:String x:Key="ui_ActionEdit_DriverLevel">🎮 Driver Level — game anti-cheat (cần cài Interception driver)</system:String>
+    <system:String x:Key="ui_ActionEdit_DriverLevel">Driver Level — game anti-cheat (cần cài Interception driver)</system:String>
     <system:String x:Key="ui_ActionEdit_DriverTip">Giả lập bàn phím ở tầng kernel driver — bypass HackShield, NGS, EAC. Cần cài Interception Driver 1 lần với quyền Admin.</system:String>
     <system:String x:Key="ui_ActionEdit_ForegroundNote">↑ Cửa sổ sẽ được đưa lên foreground khi dùng SendInput hoặc Raw Input.</system:String>
     <system:String x:Key="ui_ActionEdit_ClickMode">Chế độ click:</system:String>
-    <system:String x:Key="ui_ActionEdit_ClickStealth">🔇 Stealth — chạy ngầm, không chiếm chuột (khuyến nghị)</system:String>
-    <system:String x:Key="ui_ActionEdit_ClickRaw">⚡ Raw — chiếm chuột vật lý, game nhận được</system:String>
+    <system:String x:Key="ui_ActionEdit_ClickStealth">Stealth — chạy ngầm, không chiếm chuột (khuyến nghị)</system:String>
+    <system:String x:Key="ui_ActionEdit_ClickRaw">Raw — chiếm chuột vật lý, game nhận được</system:String>
     <system:String x:Key="ui_ActionEdit_ClickRawTip">SendInput chiếm chuột vật lý — game nhận được, cần cửa sổ ở foreground.</system:String>
-    <system:String x:Key="ui_ActionEdit_ClickHw">🖥️ Hardware — full HW mode (kéo foreground)</system:String>
-    <system:String x:Key="ui_ActionEdit_ClickDriver">🎮 Driver Level — game anti-cheat nhận được (cần cài Interception driver)</system:String>
+    <system:String x:Key="ui_ActionEdit_ClickHw">Hardware — full HW mode (kéo foreground)</system:String>
+    <system:String x:Key="ui_ActionEdit_ClickDriver">Driver Level — game anti-cheat nhận được (cần cài Interception driver)</system:String>
     <system:String x:Key="ui_ActionEdit_ClickDriverTip">Giả lập chuột ở tầng kernel driver — bypass HackShield, NGS, EAC. Cần cài Interception Driver 1 lần với quyền Admin.</system:String>
-    <system:String x:Key="ui_ActionEdit_RetrySettings">⚙️ Cài đặt Retry (khi bật "Lặp lại tìm cho đến khi thấy")</system:String>
+    <system:String x:Key="ui_ActionEdit_RetrySettings">Cài đặt Retry (khi bật "Lặp lại tìm cho đến khi thấy")</system:String>
     <system:String x:Key="ui_ActionEdit_RetryInterval">Khoảng cách retry (ms):</system:String>
     <system:String x:Key="ui_ActionEdit_MaxRetry">Số lần tối đa (0=vô hạn):</system:String>
     <system:String x:Key="ui_ActionEdit_ImageFilter">Ảnh</system:String>
@@ -685,8 +723,8 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_ProfileEdit_ProxyPortHint">Ví dụ: 8080</system:String>
 
     <!-- RunHistoryDialog -->
-    <system:String x:Key="ui_History_TitleFmt">📊 Lịch sử: {0}</system:String>
-    <system:String x:Key="ui_History_TitleAll">📊 Toàn bộ lịch sử chạy</system:String>
+    <system:String x:Key="ui_History_TitleFmt">Lịch sử: {0}</system:String>
+    <system:String x:Key="ui_History_TitleAll">Toàn bộ lịch sử chạy</system:String>
     <system:String x:Key="ui_History_ShowAll">Hiển thị tất cả macro</system:String>
     <system:String x:Key="ui_History_NoLog">(Không có log)</system:String>
     <system:String x:Key="ui_History_SelectRecord">(Chọn một bản ghi để xem log)</system:String>
@@ -731,8 +769,8 @@ Chi tiết lỗi:
     <system:String x:Key="ui_Engine_ResetAllVars">    → [ResetVars] Đã xóa tất cả biến</system:String>
     <system:String x:Key="ui_Engine_TelegramCaptionStep">Bước {0}: {1}</system:String>
     <system:String x:Key="ui_Engine_TelegramCaptionError">Lỗi: {0}</system:String>
-    <system:String x:Key="ui_Engine_OcrRegionOutOfBounds">    ⚠ OCR vùng ngoài màn hình — bỏ qua bước ({0})</system:String>
-    <system:String x:Key="ui_Engine_OcrLowConfidence">    ⚠ Kết quả OCR có thể không chính xác (confidence &lt; 60%)</system:String>
+    <system:String x:Key="ui_Engine_OcrRegionOutOfBounds">    OCR vùng ngoài màn hình — bỏ qua bước ({0})</system:String>
+    <system:String x:Key="ui_Engine_OcrLowConfidence">    Kết quả OCR có thể không chính xác (confidence &lt; 60%)</system:String>
     <system:String x:Key="ui_Engine_OcrMatchedAfter">    → OCR khớp sau {0}ms</system:String>
     <system:String x:Key="ui_Engine_WaitImageFound">    → Ảnh đã hiện sau {0}ms — tiếp tục</system:String>
     <system:String x:Key="ui_Engine_TypeTextEmpty">  TypeText — bỏ qua (text trống)</system:String>
@@ -744,14 +782,14 @@ Chi tiết lỗi:
     <system:String x:Key="ui_Engine_InterceptionNotInstalled">[WARN] Interception driver chưa cài — fallback sang {0}</system:String>
     <system:String x:Key="ui_Engine_TelegramSkippedEmpty">  Telegram — SKIPPED (BotToken hoặc ChatId trống)</system:String>
     <system:String x:Key="ui_Engine_TelegramSkippedEmptyMsg">  Telegram — SKIPPED (message trống)</system:String>
-    <system:String x:Key="ui_Engine_SubMacroTooDeep">  [Sub-macro] ❌ Đệ quy quá sâu ({0} tầng) — phát hiện vòng lặp vô tận! Dừng để bảo vệ bộ nhớ.</system:String>
-    <system:String x:Key="ui_Engine_SubMacroNoScript">  [Sub-macro] ❌ Chưa chọn kịch bản con</system:String>
-    <system:String x:Key="ui_Engine_SubMacroFileNotFound">  [Sub-macro] ❌ Không tìm thấy file: {0}</system:String>
-    <system:String x:Key="ui_Engine_SubMacroSelfCall">  [Sub-macro] ❌ Macro không thể tự gọi chính nó!</system:String>
-    <system:String x:Key="ui_Engine_SubMacroReadFailed">  [Sub-macro] ❌ Không đọc được: {0}</system:String>
-    <system:String x:Key="ui_Engine_SubMacroStarted">  [Sub-macro] ▶ Tầng {0}/{1}: {2}</system:String>
-    <system:String x:Key="ui_Engine_SubMacroComplete">  [Sub-macro] ✅ Hoàn thành tầng {0}: {1}</system:String>
-    <system:String x:Key="ui_Engine_SubMacroLaunched">  [Sub-macro] 🚀 Đã khởi động (song song): {0}</system:String>
+    <system:String x:Key="ui_Engine_SubMacroTooDeep">  [Sub-macro] Đệ quy quá sâu ({0} tầng) — phát hiện vòng lặp vô tận! Dừng để bảo vệ bộ nhớ.</system:String>
+    <system:String x:Key="ui_Engine_SubMacroNoScript">  [Sub-macro] Chưa chọn kịch bản con</system:String>
+    <system:String x:Key="ui_Engine_SubMacroFileNotFound">  [Sub-macro] Không tìm thấy file: {0}</system:String>
+    <system:String x:Key="ui_Engine_SubMacroSelfCall">  [Sub-macro] Macro không thể tự gọi chính nó!</system:String>
+    <system:String x:Key="ui_Engine_SubMacroReadFailed">  [Sub-macro] Không đọc được: {0}</system:String>
+    <system:String x:Key="ui_Engine_SubMacroStarted">  [Sub-macro] Tầng {0}/{1}: {2}</system:String>
+    <system:String x:Key="ui_Engine_SubMacroComplete">  [Sub-macro] Hoàn thành tầng {0}: {1}</system:String>
+    <system:String x:Key="ui_Engine_SubMacroLaunched">  [Sub-macro] Đã khởi động (song song): {0}</system:String>
     <system:String x:Key="ui_Engine_ClipboardPasteFlash">    → Clipboard paste: {0} ký tự → Electron app (flash fallback)</system:String>
 
     <!-- Canvas: Stop All -->
@@ -788,7 +826,7 @@ Chi tiết lỗi:
     <system:String x:Key="ui_Tooltip_AddToLoop">Chèn thao tác mới vào cuối vòng lặp</system:String>
     <system:String x:Key="ui_Canvas_LoopBody">Thân vòng lặp</system:String>
     <system:String x:Key="ui_Tooltip_LoopBody">Danh sách thao tác chạy lặp lại theo cấu hình phía trên</system:String>
-    <system:String x:Key="ui_Canvas_RepeatLabel">🔁 LẶP LẠI {0} (mỗi {1}ms){2}</system:String>
+    <system:String x:Key="ui_Canvas_RepeatLabel">LẶP LẠI {0} (mỗi {1}ms){2}</system:String>
     <system:String x:Key="ui_Canvas_BreakWhen"> | Thoát khi: {0}</system:String>
 
     <!-- Canvas: Action card -->
@@ -810,13 +848,13 @@ Chi tiết lỗi:
     <system:String x:Key="ui_Log_AddedToThenElse">Đã thêm {0} vào {1}</system:String>
 
     <!-- Scheduler -->
-    <system:String x:Key="ui_Log_SchedActivated">[⏰ Scheduler] Macro "{0}" kích hoạt lúc {1}</system:String>
+    <system:String x:Key="ui_Log_SchedActivated">[Scheduler] Macro "{0}" kích hoạt lúc {1}</system:String>
     <system:String x:Key="ui_Log_SchedAlreadyRunning">[Scheduler] "{0}" đang chạy, bỏ qua.</system:String>
     <system:String x:Key="ui_Log_SchedWindowNotFound">[Scheduler] Không tìm thấy cửa sổ: {0}</system:String>
-    <system:String x:Key="ui_Log_SchedFileReadError">[Scheduler] ❌ Không đọc được file: {0}</system:String>
-    <system:String x:Key="ui_Log_SchedWindowNotFound2">[Scheduler] ❌ Không tìm thấy cửa sổ: {0}</system:String>
-    <system:String x:Key="ui_Log_SchedCompleted">[Scheduler] ✅ "{0}" hoàn tất.</system:String>
-    <system:String x:Key="ui_Log_SchedError">[Scheduler] ❌ Lỗi: {0}</system:String>
+    <system:String x:Key="ui_Log_SchedFileReadError">[Scheduler] Không đọc được file: {0}</system:String>
+    <system:String x:Key="ui_Log_SchedWindowNotFound2">[Scheduler] Không tìm thấy cửa sổ: {0}</system:String>
+    <system:String x:Key="ui_Log_SchedCompleted">[Scheduler] "{0}" hoàn tất.</system:String>
+    <system:String x:Key="ui_Log_SchedError">[Scheduler] Lỗi: {0}</system:String>
     <system:String x:Key="ui_Log_SchedRegistered">[Scheduler] Đã đăng ký: {0} ({1})</system:String>
 
     <!-- Schedule info -->
@@ -832,7 +870,7 @@ Chi tiết lỗi:
     <system:String x:Key="ui_Game_AutoDetectFound">[AutoDetect] Phát hiện game: "{0}" ({1})</system:String>
     <system:String x:Key="ui_Game_DriverInstalled">[AutoDetect] Driver cài xong — dùng Driver Level mode</system:String>
     <system:String x:Key="ui_Game_DriverUnavailable">[AutoDetect] Driver Level không khả dụng — fallback Raw mode</system:String>
-    <system:String x:Key="ui_Game_DriverWarning">⚠️ Driver chưa cài được — đang dùng Raw mode (game có thể không nhận)</system:String>
+    <system:String x:Key="ui_Game_DriverWarning">Driver chưa cài được — đang dùng Raw mode (game có thể không nhận)</system:String>
     <system:String x:Key="ui_Game_DriverReady">[AutoDetect] Driver đã sẵn sàng — tự động dùng Driver Level</system:String>
 
     <!-- Update checker -->
@@ -861,10 +899,10 @@ Chi tiết lỗi:
     <system:String x:Key="ui_ActionType_WebNavigate">Web: Điều hướng</system:String>
     <system:String x:Key="ui_ActionType_WebClick">Web: Nhấp</system:String>
     <system:String x:Key="ui_ActionType_WebType">Web: Gõ chữ</system:String>
-    <system:String x:Key="ui_Action_CallMacro">📂 Gọi kịch bản con</system:String>
-    <system:String x:Key="ui_Action_Scroll">🖱️ Cuộn chuột</system:String>
-    <system:String x:Key="ui_Action_Drag">↔️ Kéo thả</system:String>
-    <system:String x:Key="ui_Action_IfPixelColor">🎨 IF Màu Pixel</system:String>
+    <system:String x:Key="ui_Action_CallMacro">Gọi kịch bản con</system:String>
+    <system:String x:Key="ui_Action_Scroll">Cuộn chuột</system:String>
+    <system:String x:Key="ui_Action_Drag">Kéo thả</system:String>
+    <system:String x:Key="ui_Action_IfPixelColor">IF Màu Pixel</system:String>
 
     <!-- MacroLockDialog -->
     <system:String x:Key="ui_Lock_EmptyPwd">Mật khẩu không được trống.</system:String>
@@ -875,8 +913,8 @@ Chi tiết lỗi:
     <system:String x:Key="ui_Pwd_EnterPwd">Vui lòng nhập mật khẩu.</system:String>
 
     <!-- MacroLockService -->
-    <system:String x:Key="ui_Lock_Locked">🔒 Đã khóa</system:String>
-    <system:String x:Key="ui_Lock_Unlocked">🔓 Mở</system:String>
+    <system:String x:Key="ui_Lock_Locked">Đã khóa</system:String>
+    <system:String x:Key="ui_Lock_Unlocked">Mở</system:String>
 
     <!-- AppNotification -->
     <system:String x:Key="ui_Time_JustNow">vừa xong</system:String>
@@ -896,8 +934,8 @@ Chi tiết lỗi:
     <system:String x:Key="ui_Runner_Error">[{0}] Lỗi: {1}</system:String>
 
     <!-- MacroScript Telegram templates -->
-    <system:String x:Key="ui_Telegram_SuccessTemplate">✅ &lt;b&gt;{MacroName}&lt;/b&gt; chạy xong!\n📊 Hoàn thành: &lt;b&gt;{RowsDone}/{RowsTotal}&lt;/b&gt; dòng\n⏱ Thời gian: &lt;code&gt;{Duration}&lt;/code&gt;\n💻 Máy: &lt;code&gt;{MachineName}&lt;/code&gt;</system:String>
-    <system:String x:Key="ui_Telegram_ErrorTemplate">❌ &lt;b&gt;{MacroName}&lt;/b&gt; bị lỗi!\n📊 Hoàn thành: &lt;b&gt;{RowsDone}/{RowsTotal}&lt;/b&gt; dòng\n🔴 Lỗi: &lt;code&gt;{ErrorMessage}&lt;/code&gt;\n💻 Máy: &lt;code&gt;{MachineName}&lt;/code&gt;</system:String>
+    <system:String x:Key="ui_Telegram_SuccessTemplate">&lt;b&gt;{MacroName}&lt;/b&gt; chạy xong!\nHoàn thành: &lt;b&gt;{RowsDone}/{RowsTotal}&lt;/b&gt; dòng\nThời gian: &lt;code&gt;{Duration}&lt;/code&gt;\nMáy: &lt;code&gt;{MachineName}&lt;/code&gt;</system:String>
+    <system:String x:Key="ui_Telegram_ErrorTemplate">&lt;b&gt;{MacroName}&lt;/b&gt; bị lỗi!\nHoàn thành: &lt;b&gt;{RowsDone}/{RowsTotal}&lt;/b&gt; dòng\nLỗi: &lt;code&gt;{ErrorMessage}&lt;/code&gt;\nMáy: &lt;code&gt;{MachineName}&lt;/code&gt;</system:String>
 
     <!-- MacroRecorder -->
     <system:String x:Key="ui_Recorder_ManualInput">Nhập liệu thủ công</system:String>
@@ -972,7 +1010,7 @@ Chi tiết lỗi:
     <system:String x:Key="ui_Tmpl_ImageDetectDesc">Chờ cho đến khi hình ảnh xuất hiện rồi thực hiện hành động</system:String>
     <system:String x:Key="ui_Tmpl_CheckImage">Kiểm tra hình ảnh</system:String>
     <system:String x:Key="ui_Tmpl_IfImageFound">Nếu tìm thấy hình</system:String>
-    <system:String x:Key="ui_Tmpl_IfImageElseWait">⏳ Chờ 1 giây rồi thử lại</system:String>
+    <system:String x:Key="ui_Tmpl_IfImageElseWait">Chờ 1 giây rồi thử lại</system:String>
     <system:String x:Key="ui_Tmpl_WaitAgain">Chờ lại</system:String>
     <system:String x:Key="ui_Tmpl_HotkeyAutoDesc">Nhấn tổ hợp phím tắt theo chu kỳ</system:String>
     <system:String x:Key="ui_Tmpl_LoopHotkey">Lặp phím tắt</system:String>
@@ -989,13 +1027,13 @@ Chi tiết lỗi:
     <system:String x:Key="ui_Tmpl_MapleDesc">Auto farm MapleStory: buff, attack, HP pot, move, loot — Driver Level mode (bypass anti-cheat)</system:String>
     <system:String x:Key="ui_Tmpl_LoopSkills">Lặp kỹ năng</system:String>
     <system:String x:Key="ui_Tmpl_SkillKey">Kỹ năng {0}</system:String>
-    <system:String x:Key="ui_Tmpl_NameAutoLogin">🔐 Tự động đăng nhập</system:String>
-    <system:String x:Key="ui_Tmpl_NameAutoFill">📊 Điền dữ liệu CSV</system:String>
-    <system:String x:Key="ui_Tmpl_NameAutoRepeat">🔄 Lặp lại thao tác</system:String>
-    <system:String x:Key="ui_Tmpl_NameImageDetect">🔍 Nhận dạng hình ảnh</system:String>
-    <system:String x:Key="ui_Tmpl_NameHotkey">⌨️ Tự động phím tắt</system:String>
-    <system:String x:Key="ui_Tmpl_NameGameFarm">🎮 Game Farming Loop</system:String>
-    <system:String x:Key="ui_Tmpl_NameBlank">🚀 Macro trống</system:String>
+    <system:String x:Key="ui_Tmpl_NameAutoLogin">Tự động đăng nhập</system:String>
+    <system:String x:Key="ui_Tmpl_NameAutoFill">Điền dữ liệu CSV</system:String>
+    <system:String x:Key="ui_Tmpl_NameAutoRepeat">Lặp lại thao tác</system:String>
+    <system:String x:Key="ui_Tmpl_NameImageDetect">Nhận dạng hình ảnh</system:String>
+    <system:String x:Key="ui_Tmpl_NameHotkey">Tự động phím tắt</system:String>
+    <system:String x:Key="ui_Tmpl_NameGameFarm">Game Farming Loop</system:String>
+    <system:String x:Key="ui_Tmpl_NameBlank">Macro trống</system:String>
 
     <!-- CsvDataService -->
     <system:String x:Key="ui_Csv_SelectFile">Chọn file dữ liệu CSV hoặc TXT</system:String>

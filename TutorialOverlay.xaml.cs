@@ -66,7 +66,7 @@ public partial class TutorialOverlay : UserControl
 
         bool isLast = _tutorialService.CurrentStep >= _tutorialService.Steps.Count - 1;
         BtnNext.Content = isLast
-            ? (LanguageManager.GetString("ui_Tutorial_Finish") is string f && f != "ui_Tutorial_Finish" ? f : "Hoàn tất ✓")
+            ? (LanguageManager.GetString("ui_Tutorial_Finish") is string f && f != "ui_Tutorial_Finish" ? f : "Hoàn tất")
             : (LanguageManager.GetString("ui_Tutorial_Next") is string n && n != "ui_Tutorial_Next" ? n : "Tiếp theo →");
 
         BtnSkip.Content = LanguageManager.GetString("ui_Tutorial_Skip") is string s && s != "ui_Tutorial_Skip" ? s : "Bỏ qua";

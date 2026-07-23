@@ -22,7 +22,7 @@ public sealed class MacroRunRecord
             ? (EndTime.Value - StartTime).ToString(@"mm\:ss")
             : "...";
 
-    public string StatusIcon => Success ? "✅" : "❌";
+    public string StatusIcon => Success ? "OK" : "Lỗi";
 
     public string StatusColor => Success ? "#A6E3A1" : "#F38BA8";
 

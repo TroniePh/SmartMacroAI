@@ -19,7 +19,6 @@
 
         <!-- Title -->
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
-            <TextBlock Text="🎮" FontSize="32" Margin="0,0,12,0"/>
             <StackPanel>
                 <TextBlock Text="{DynamicResource ui_Drv_ModeLabel}" FontSize="16" FontWeight="Bold" Foreground="White"/>
                 <TextBlock Text="{DynamicResource ui_Drv_Subtitle}" Foreground="#888" FontSize="12"/>
@@ -29,9 +28,9 @@
         <!-- Description -->
         <TextBlock Grid.Row="1" TextWrapping="Wrap" LineHeight="22" FontSize="13" Foreground="#CCC">
             <Run Text="{DynamicResource ui_Drv_Desc1}"/><Bold Foreground="White"><Run Text="{DynamicResource ui_Drv_DescBold}"/></Bold><Run Text="{DynamicResource ui_Drv_Desc2}"/><LineBreak/><LineBreak/>
-            ✅ <Run Text="{DynamicResource ui_Drv_Feat1}"/><Bold Foreground="White"><Run Text="{DynamicResource ui_Drv_Feat1Bold}"/></Bold><LineBreak/>
-            ✅ <Run Text="{DynamicResource ui_Drv_Feat2}"/><LineBreak/>
-            ✅ <Run Text="{DynamicResource ui_Drv_Feat3}"/><LineBreak/><LineBreak/>
+            <Run Text="{DynamicResource ui_Drv_Feat1}"/><Bold Foreground="White"><Run Text="{DynamicResource ui_Drv_Feat1Bold}"/></Bold><LineBreak/>
+            <Run Text="{DynamicResource ui_Drv_Feat2}"/><LineBreak/>
+            <Run Text="{DynamicResource ui_Drv_Feat3}"/><LineBreak/><LineBreak/>
             <Italic Foreground="#888"><Run Text="{DynamicResource ui_Drv_Compat}"/></Italic>
         </TextBlock>
 

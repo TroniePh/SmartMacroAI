@@ -221,11 +221,11 @@ public class ParallelInstanceInfo
 
     public string StatusDisplay => Status switch
     {
-        ParallelInstanceStatus.Running => "🟢 Running",
-        ParallelInstanceStatus.Paused => "🟡 Paused",
-        ParallelInstanceStatus.Completed => "✅ Completed",
-        ParallelInstanceStatus.Stopped => "⏹ Stopped",
-        ParallelInstanceStatus.Error => "❌ Error",
+        ParallelInstanceStatus.Running => "Running",
+        ParallelInstanceStatus.Paused => "Paused",
+        ParallelInstanceStatus.Completed => "Completed",
+        ParallelInstanceStatus.Stopped => "Stopped",
+        ParallelInstanceStatus.Error => "Error",
         _ => "Unknown",
     };
 }

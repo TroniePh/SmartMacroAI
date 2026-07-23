@@ -2,6 +2,25 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:system="clr-namespace:System;assembly=System.Runtime">
 
+    <system:String x:Key="ui_Menu_Edit">Edit</system:String>
+    <system:String x:Key="ui_Menu_View">View</system:String>
+    <system:String x:Key="ui_Menu_Tools">Tools</system:String>
+    <system:String x:Key="ui_Menu_Help">Help</system:String>
+    <system:String x:Key="ui_Menu_Undo">Undo (Ctrl+Z)</system:String>
+    <system:String x:Key="ui_Menu_Redo">Redo (Ctrl+Y)</system:String>
+    <system:String x:Key="ui_Nav_Workspace">Workspace</system:String>
+    <system:String x:Key="ui_Nav_Scripts">Scripts</system:String>
+    <system:String x:Key="ui_Nav_Sessions">Sessions</system:String>
+    <system:String x:Key="ui_Nav_Targets">Target windows</system:String>
+    <system:String x:Key="ui_Nav_Validator">Validator</system:String>
+    <system:String x:Key="ui_Nav_Logs">Logs</system:String>
+    <system:String x:Key="ui_Nav_Events">Events</system:String>
+    <system:String x:Key="ui_Nav_Debug">Debug</system:String>
+    <system:String x:Key="ui_Nav_Hotkeys">Hotkeys</system:String>
+    <system:String x:Key="ui_SearchWorkspace">Search (Ctrl+F)</system:String>
+    <system:String x:Key="ui_FilterScripts">Filter scripts (Ctrl+Shift+F)</system:String>
+    <system:String x:Key="ui_Properties">Properties:</system:String>
+
     <system:String x:Key="ui_WindowTitle">SmartMacroAI</system:String>
     <system:String x:Key="ui_Navigation">NAVIGATION</system:String>
     <system:String x:Key="ui_Dashboard">Dashboard</system:String>
@@ -11,12 +30,12 @@
     <system:String x:Key="ui_StealthManager">Stealth Manager</system:String>
     <system:String x:Key="ui_Settings">Settings</system:String>
     <system:String x:Key="ui_About">About</system:String>
-    <system:String x:Key="ui_Donate">Contact</system:String>
+    <system:String x:Key="ui_Donate">Donate</system:String>
 
     <system:String x:Key="ui_Header_Ready">Ready</system:String>
     <system:String x:Key="ui_Header_Running">Running...</system:String>
     <system:String x:Key="ui_RecordSuffix"> Record</system:String>
-    <system:String x:Key="ui_NewMacro">+ New Macro</system:String>
+    <system:String x:Key="ui_NewMacro">New Macro</system:String>
 
     <system:String x:Key="ui_Page_Dashboard">Dashboard</system:String>
     <system:String x:Key="ui_PageSub_Dashboard">Multi-tasking hub — run multiple macros simultaneously</system:String>
@@ -62,8 +81,8 @@
     <system:String x:Key="ui_Dashboard_AddVar_SavedStep">Added Set Variable step and saved the file.</system:String>
     <system:String x:Key="ui_Dashboard_AddVar_SaveFailed">Could not save script file</system:String>
     <system:String x:Key="ui_Dashboard_AddVar_UnsavedFile">Added Set Variable step (script has no file path — save the macro).</system:String>
-    <system:String x:Key="ui_StopAll">⏹ STOP ALL</system:String>
-    <system:String x:Key="ui_Refresh">↻ Refresh</system:String>
+    <system:String x:Key="ui_StopAll">STOP ALL</system:String>
+    <system:String x:Key="ui_Refresh">Refresh</system:String>
 
     <system:String x:Key="ui_Col_MacroName">Macro name</system:String>
     <system:String x:Key="ui_ActionCountFmt">{0} actions</system:String>
@@ -80,7 +99,7 @@
     <system:String x:Key="ui_Tooltip_Interval">0 = no spacing</system:String>
     <system:String x:Key="ui_Col_Status">Status</system:String>
     <system:String x:Key="ui_Col_Controls">Controls</system:String>
-    <system:String x:Key="ui_Start">▶ Start</system:String>
+    <system:String x:Key="ui_Start">Start</system:String>
     <system:String x:Key="ui_Tooltip_DeleteMacro">Delete macro</system:String>
 
     <system:String x:Key="ui_Status_Ready">Ready</system:String>
@@ -104,15 +123,15 @@
     <system:String x:Key="ui_Save">Save</system:String>
     <system:String x:Key="ui_Load">Load</system:String>
     <system:String x:Key="ui_Clear">Clear</system:String>
-    <system:String x:Key="ui_Run">▶ Run</system:String>
-    <system:String x:Key="ui_Stop">⏹ Stop</system:String>
+    <system:String x:Key="ui_Run">Run</system:String>
+    <system:String x:Key="ui_Stop">Stop</system:String>
     <system:String x:Key="ui_ActionsPanel">Actions</system:String>
     <system:String x:Key="ui_Action_Click">Click</system:String>
     <system:String x:Key="ui_Action_TypeText">Type Text</system:String>
     <system:String x:Key="ui_Action_Wait">Wait</system:String>
     <system:String x:Key="ui_Action_IfImage">IF Image Found</system:String>
-    <system:String x:Key="ui_IfImage_ThenLabel">✅ If image FOUND — run:</system:String>
-    <system:String x:Key="ui_IfImage_ElseLabel">❌ If image NOT found — run:</system:String>
+    <system:String x:Key="ui_IfImage_ThenLabel">If image FOUND — run:</system:String>
+    <system:String x:Key="ui_IfImage_ElseLabel">If image NOT found — run:</system:String>
     <system:String x:Key="ui_Action_IfText">IF Text Found</system:String>
     <system:String x:Key="ui_Action_WebAction">Web Action</system:String>
     <system:String x:Key="ui_MacroWorkflow">Macro Workflow</system:String>
@@ -123,16 +142,16 @@
     <system:String x:Key="ui_Tooltip_Refresh">Refresh</system:String>
     <system:String x:Key="ui_Lbl_TemplatePath">TEMPLATE IMAGE PATH</system:String>
     <system:String x:Key="ui_Browse">Browse</system:String>
-    <system:String x:Key="ui_Snip">✂ Snip</system:String>
+    <system:String x:Key="ui_Snip">Snip</system:String>
     <system:String x:Key="ui_Lbl_Threshold">THRESHOLD</system:String>
     <system:String x:Key="ui_TestCaptureMatch">Test Capture &amp; Match</system:String>
-    <system:String x:Key="ui_Vision_ClickFound">🖱 Click Found Location</system:String>
-    <system:String x:Key="ui_Vision_RoiHeader">🔍 Search region (ROI) — leave blank to scan full window</system:String>
+    <system:String x:Key="ui_Vision_ClickFound">Click Found Location</system:String>
+    <system:String x:Key="ui_Vision_RoiHeader">Search region (ROI) — leave blank to scan full window</system:String>
     <system:String x:Key="ui_Vision_RoiTipX">Left edge (pixels from window left)</system:String>
     <system:String x:Key="ui_Vision_RoiTipY">Top edge (pixels from window top)</system:String>
     <system:String x:Key="ui_Vision_RoiTipW">Width of scan area</system:String>
     <system:String x:Key="ui_Vision_RoiTipH">Height of scan area</system:String>
-    <system:String x:Key="ui_Vision_RoiClear">✕ Clear</system:String>
+    <system:String x:Key="ui_Vision_RoiClear">Clear</system:String>
     <system:String x:Key="ui_Vision_RoiClearTip">Clear ROI — scan full window</system:String>
     <system:String x:Key="ui_Vision_RoiPickTip">Drag-select ROI region on screen</system:String>
     <system:String x:Key="ui_Result">Result</system:String>
@@ -165,10 +184,10 @@
     <system:String x:Key="ui_Settings_TrayBlurb">When hidden via hotkey, the app minimizes to the system tray. Double-click the tray icon or press the hotkey to show it again. Right-click for the emergency menu.</system:String>
     <system:String x:Key="ui_Settings_TutorialTitle">Tutorial</system:String>
     <system:String x:Key="ui_Settings_TutorialBlurb">Review the step-by-step guide for beginners.</system:String>
-    <system:String x:Key="ui_Settings_RestartTutorial">🔄 Restart Tutorial</system:String>
+    <system:String x:Key="ui_Settings_RestartTutorial">Restart Tutorial</system:String>
     <system:String x:Key="ui_Tutorial_Skip">Skip</system:String>
     <system:String x:Key="ui_Tutorial_Next">Next →</system:String>
-    <system:String x:Key="ui_Tutorial_Finish">Finish ✓</system:String>
+    <system:String x:Key="ui_Tutorial_Finish">Finish</system:String>
     <system:String x:Key="ui_Settings_Language">Language / Ngôn ngữ</system:String>
     <system:String x:Key="ui_Settings_VisionScaleTitle">Image recognition — template scale range</system:String>
     <system:String x:Key="ui_Settings_VisionScaleNote">Adjust if template matching fails on displays with unusual DPI scaling (e.g. 125%, 150%). Macros use multiple scales between min and max.</system:String>
@@ -208,44 +227,47 @@
     <system:String x:Key="ui_MouseSettings_PreviewTitle">Path preview</system:String>
     <system:String x:Key="ui_Toast_MouseSettingsSaved">Mouse settings saved.</system:String>
 
-    <system:String x:Key="ui_About_Tagline">v1.6.0 — RPA Automation Tool</system:String>
+    <system:String x:Key="ui_About_Tagline">v1.6.3 — RPA Automation Tool</system:String>
     <system:String x:Key="ui_About_Description">Non-invasive automation for Windows 10/11. Uses Win32 API to send clicks and keystrokes directly to background windows without hijacking your physical mouse or keyboard.</system:String>
     <system:String x:Key="ui_About_TechStack">Technology Stack</system:String>
     <system:String x:Key="ui_About_TechLine">.NET 8.0  |  WPF  |  Win32 API  |  Emgu.CV (OpenCV)  |  Tesseract OCR</system:String>
     <system:String x:Key="ui_About_Credit">Created by Phạm Duy - Giải pháp tự động hóa thông minh.</system:String>
     <system:String x:Key="ui_About_Contact">Support contact</system:String>
-    <system:String x:Key="ui_About_CheckUpdates">🔄 Check for updates</system:String>
+    <system:String x:Key="ui_About_CheckUpdates">Check for updates</system:String>
     <system:String x:Key="ui_About_UpdatesTitle">Software updates</system:String>
-    <system:String x:Key="ui_About_CurrentVersion">Current version: v1.6.0</system:String>
-    <system:String x:Key="ui_Coffee_Title">☕ Buy me a coffee</system:String>
+    <system:String x:Key="ui_About_CurrentVersion">Current version: v1.6.3</system:String>
+    <system:String x:Key="ui_Coffee_Title">Support the author</system:String>
     <system:String x:Key="ui_Coffee_Blurb">Treat the author to a coffee if this app helps you!</system:String>
     <system:String x:Key="ui_Bank_Line">MB Bank — PHAM QUOC DUY — 379997999</system:String>
 
-    <!-- Contact Page -->
-    <system:String x:Key="ui_Page_Donate">Contact</system:String>
-    <system:String x:Key="ui_PageSub_Donate">Custom automation, deployment support, and commercial work</system:String>
-    <system:String x:Key="ui_Donate_Title">Custom automation for real operations</system:String>
-    <system:String x:Key="ui_Donate_Subtitle">Use this public build as a product demo. For production workflows, Chrome profile farms, OCR/image tuning, or private macro scripts, contact the author for custom implementation.</system:String>
-    <system:String x:Key="ui_Donate_BankTitle">Bank transfer / QR</system:String>
-    <system:String x:Key="ui_Donate_BankNote">Scan the QR code with any banking app.
-MB Bank — PHAM QUOC DUY — 379997999</system:String>
-    <system:String x:Key="ui_Donate_PaypalTitle">Direct contact</system:String>
-    <system:String x:Key="ui_Donate_PaypalNote">Send requirements, target app screenshots, and expected workflow. A private build or custom script can be prepared after review.</system:String>
-    <system:String x:Key="ui_Donate_CopyPaypal">Copy email</system:String>
-    <system:String x:Key="ui_Donate_Copied">Email copied!</system:String>
-    <system:String x:Key="ui_Donate_Thanks">SmartMacroAI is shared publicly to demonstrate implementation quality. Commercial deployments can be customized for each customer's workflow.</system:String>
+    <!-- Donate Page -->
+    <system:String x:Key="ui_Page_Donate">Donate</system:String>
+    <system:String x:Key="ui_PageSub_Donate">Support the maintenance and development of SmartMacroAI</system:String>
+    <system:String x:Key="ui_Donate_Title">Support SmartMacroAI</system:String>
+    <system:String x:Key="ui_Donate_Subtitle">If SmartMacroAI is useful to you, you can help cover the cost of maintaining and developing the project.</system:String>
+    <system:String x:Key="ui_Donate_BankTitle">Bank transfer</system:String>
+    <system:String x:Key="ui_Donate_BankName">Bank: MB Bank</system:String>
+    <system:String x:Key="ui_Donate_AccountName">Account name: PHAM QUOC DUY</system:String>
+    <system:String x:Key="ui_Donate_AccountNumber">Account number: 379997999</system:String>
+    <system:String x:Key="ui_Donate_BankNote">Scan the QR code with your banking app to donate.</system:String>
+    <system:String x:Key="ui_PublicDemoBadge">Demo build</system:String>
 
-    <system:String x:Key="ui_StopAllMacros">⏹ STOP ALL MACROS</system:String>
+    <system:String x:Key="ui_StopAllMacros">STOP ALL MACROS</system:String>
     <system:String x:Key="ui_ProcessBar_Fmt">Active: {0} macro(s) running  |  Hidden: {1} window(s)</system:String>
     <system:String x:Key="ui_LogConsole">LOG CONSOLE</system:String>
     <system:String x:Key="ui_Log_Clear">Clear</system:String>
+    <system:String x:Key="ui_Console_Logs">Logs</system:String>
+    <system:String x:Key="ui_Console_Events">Events</system:String>
+    <system:String x:Key="ui_Console_Ocr">OCR</system:String>
+    <system:String x:Key="ui_Console_Debug">Debug</system:String>
+    <system:String x:Key="ui_Console_Hotkeys">Hotkeys</system:String>
 
-    <system:String x:Key="ui_Footer_Runtime">SmartMacroAI v1.6.0</system:String>
+    <system:String x:Key="ui_Footer_Runtime">SmartMacroAI v1.6.3</system:String>
     <system:String x:Key="ui_Footer_DotNet">.NET 8.0</system:String>
     <system:String x:Key="ui_Footer_Sep"> | </system:String>
     <system:String x:Key="ui_Footer_Credit">Created by Phạm Duy - Giải pháp tự động hóa thông minh.</system:String>
 
-    <system:String x:Key="ui_About_HelpLink">📖 User Guide</system:String>
+    <system:String x:Key="ui_About_HelpLink">User Guide</system:String>
     <system:String x:Key="ui_About_HelpUrl">https://docs.google.com/document/d/1fPH10XH0uxDuGzSnO5pvFBh7JTf1s2yY6jHQ30CM8Cs/edit?usp=sharing</system:String>
 
     <system:String x:Key="ui_Toast_SelectHotkeys">Please select all hotkey fields.</system:String>
@@ -257,8 +279,8 @@ MB Bank — PHAM QUOC DUY — 379997999</system:String>
     <!-- Data CSV Tab -->
     <system:String x:Key="ui_Settings_DataCSV_Title">Data-Driven CSV Execution</system:String>
     <system:String x:Key="ui_Settings_DataCSV_Subtitle">Load a CSV or pipe-separated TXT file to run your macro once per row. Column headers become {{variable}} names (spaces stripped, case-insensitive).</system:String>
-    <system:String x:Key="ui_Settings_DataCSV_LoadButton">📂 Load CSV/TXT</system:String>
-    <system:String x:Key="ui_Settings_DataCSV_ClearButton">🗑 Clear</system:String>
+    <system:String x:Key="ui_Settings_DataCSV_LoadButton">Load CSV/TXT</system:String>
+    <system:String x:Key="ui_Settings_DataCSV_ClearButton">Clear</system:String>
     <system:String x:Key="ui_Settings_DataCSV_SkipOnError">Skip to next row if an error occurs (continue running)</system:String>
     <system:String x:Key="ui_Settings_DataCSV_SkipDesc">When unchecked, the macro stops on the first error. When checked, failed rows are logged and skipped.</system:String>
     <system:String x:Key="ui_Settings_DataCSV_HowToUse">How to use:</system:String>
@@ -273,13 +295,13 @@ MB Bank — PHAM QUOC DUY — 379997999</system:String>
     <system:String x:Key="ui_Settings_Telegram_Subtitle">Save your default Bot Token and Chat ID for quick use in Send Telegram actions. No need to re-enter every time.</system:String>
     <system:String x:Key="ui_Settings_Telegram_TokenLabel">Default Bot Token</system:String>
     <system:String x:Key="ui_Settings_Telegram_ChatIdLabel">Default Chat ID</system:String>
-    <system:String x:Key="ui_Settings_Telegram_SaveButton">💾 Save Telegram</system:String>
+    <system:String x:Key="ui_Settings_Telegram_SaveButton">Save Telegram</system:String>
     <system:String x:Key="ui_Settings_Telegram_HowToTitle">How to get your credentials:</system:String>
     <system:String x:Key="ui_Settings_Telegram_Step1">Bot Token: Open Telegram → @BotFather → /newbot → set name → copy token (format: 123456789:ABCdefGHI...)</system:String>
     <system:String x:Key="ui_Settings_Telegram_Step2">Chat ID: Add bot to group/channel → send /start → visit t.me/getidsbot to get the Chat ID.</system:String>
     <system:String x:Key="ui_Settings_Telegram_Step3">Proxy: If needed, enter proxy in the Proxy field in AdsPower Profile or use system proxy.</system:String>
     <system:String x:Key="ui_Settings_Telegram_TestTitle">Quick Test</system:String>
-    <system:String x:Key="ui_Settings_Telegram_TestButton">📨 Send Test Message Now</system:String>
+    <system:String x:Key="ui_Settings_Telegram_TestButton">Send Test Message Now</system:String>
     <system:String x:Key="ui_Settings_Telegram_TestDesc">Sends a test message "SmartMacroAI connected successfully!" to the saved Chat ID. Each message includes your PC name [PC: ...] for identification.</system:String>
 
     <!-- Driver Install Dialog -->
@@ -294,7 +316,7 @@ MB Bank — PHAM QUOC DUY — 379997999</system:String>
     <system:String x:Key="ui_Drv_Feat2">Requires Administrator privileges (Windows will prompt once)</system:String>
     <system:String x:Key="ui_Drv_Feat3">Requires a system restart after installation</system:String>
     <system:String x:Key="ui_Drv_Compat">Compatible with: MapleStory, PUBG, and games using HackShield / EasyAntiCheat</system:String>
-    <system:String x:Key="ui_Drv_AmdNote">⚠️ AMD Ryzen note: If mouse/keyboard freezes after driver install, boot into Safe Mode and run: sc delete keyboard &amp; sc delete mouse — then restart. Or click "Uninstall Driver" in Settings.</system:String>
+    <system:String x:Key="ui_Drv_AmdNote">AMD Ryzen note: If mouse/keyboard freezes after driver install, boot into Safe Mode and run: sc delete keyboard &amp; sc delete mouse — then restart. Or click "Uninstall Driver" in Settings.</system:String>
     <system:String x:Key="ui_Drv_FreezeWarning">Interception driver may be causing input freeze.
 Driver Level mode has been disabled automatically.
 
@@ -303,8 +325,8 @@ AMD Ryzen users: boot into Safe Mode and run:
 sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Drv_LaterBtn">Later</system:String>
     <system:String x:Key="ui_Drv_InstallBtn">Install Now</system:String>
-    <system:String x:Key="ui_Drv_UninstallBtn">🗑 Uninstall</system:String>
-    <system:String x:Key="ui_Drv_ManualGuideBtn">📋 Manual Removal Guide</system:String>
+    <system:String x:Key="ui_Drv_UninstallBtn">Uninstall</system:String>
+    <system:String x:Key="ui_Drv_ManualGuideBtn">Manual Removal Guide</system:String>
     <system:String x:Key="ui_Drv_NotInstalled">Driver is not installed.</system:String>
     <system:String x:Key="ui_Drv_Uninstalling">Uninstalling driver...</system:String>
     <system:String x:Key="ui_Drv_UninstallSuccess">Driver removed successfully. Restart required.</system:String>
@@ -415,6 +437,7 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Dash_Col_Name">Macro name</system:String>
     <system:String x:Key="ui_Dash_Col_Target">Target window</system:String>
     <system:String x:Key="ui_Dash_Col_Mode">Mode</system:String>
+    <system:String x:Key="ui_Dash_Col_Stealth">Hide automation</system:String>
     <system:String x:Key="ui_Dash_Col_Repeat">Repeat / Interval</system:String>
     <system:String x:Key="ui_Dash_Col_Status">Status</system:String>
     <system:String x:Key="ui_Dash_Col_Controls">Controls</system:String>
@@ -427,6 +450,21 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Dash_RunBtn">Run</system:String>
     <system:String x:Key="ui_Dash_StopBtn">Stop</system:String>
     <system:String x:Key="ui_Dash_EditBtn">Edit</system:String>
+    <system:String x:Key="ui_More">More</system:String>
+    <system:String x:Key="ui_ScriptExplorer">Scripts</system:String>
+    <system:String x:Key="ui_Inspector">Inspector</system:String>
+    <system:String x:Key="ui_Inspector_Runtime">Runtime</system:String>
+    <system:String x:Key="ui_Inspector_Status">Status</system:String>
+    <system:String x:Key="ui_Inspector_Target">Target window</system:String>
+    <system:String x:Key="ui_Inspector_Schedule">Schedule</system:String>
+    <system:String x:Key="ui_Inspector_Options">Options</system:String>
+    <system:String x:Key="ui_Inspector_Actions">Quick actions</system:String>
+    <system:String x:Key="ui_Dash_Schedule">Schedule</system:String>
+    <system:String x:Key="ui_Dash_TooltipIdentify">Identify window</system:String>
+    <system:String x:Key="ui_Dash_RunChrome">Run on Chrome</system:String>
+    <system:String x:Key="ui_Dash_RunSelected">Run selected</system:String>
+    <system:String x:Key="ui_Dash_RunChromeTip">Run the selected script on every Chrome window</system:String>
+    <system:String x:Key="ui_Dash_RunSelectedTip">Run checked scripts in parallel</system:String>
 
     <!-- MainWindow: Macro Editor Actions -->
     <system:String x:Key="ui_Action_KeyPress">Key Press</system:String>
@@ -464,8 +502,8 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_Settings_Tab_Telegram">Telegram</system:String>
     <system:String x:Key="ui_Settings_Tab_Driver">Driver</system:String>
     <system:String x:Key="ui_Drv_StatusChecking">Checking...</system:String>
-    <system:String x:Key="ui_Drv_StatusInstalled">✅ Driver installed — ready to use</system:String>
-    <system:String x:Key="ui_Drv_StatusNotInstalled">❌ Driver not installed</system:String>
+    <system:String x:Key="ui_Drv_StatusInstalled">Driver installed — ready to use</system:String>
+    <system:String x:Key="ui_Drv_StatusNotInstalled">Driver not installed</system:String>
 
     <!-- MainWindow: Help -->
     <system:String x:Key="ui_About_HelpDesc">Detailed user guide</system:String>
@@ -531,8 +569,8 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_ActionEdit_MouseMiddle">Middle</system:String>
     <system:String x:Key="ui_ActionEdit_TypeContent">Content to type</system:String>
     <system:String x:Key="ui_ActionEdit_InputMethod">Input method:</system:String>
-    <system:String x:Key="ui_ActionEdit_Clipboard">📋 Paste from clipboard (recommended for Unicode/Vietnamese)</system:String>
-    <system:String x:Key="ui_ActionEdit_WmChar">⌨ Type each character via WM_CHAR</system:String>
+    <system:String x:Key="ui_ActionEdit_Clipboard">Paste from clipboard (recommended for Unicode/Vietnamese)</system:String>
+    <system:String x:Key="ui_ActionEdit_WmChar">Type each character via WM_CHAR</system:String>
     <system:String x:Key="ui_ActionEdit_KeyDelay">Character delay (ms, WM_CHAR only)</system:String>
     <system:String x:Key="ui_ActionEdit_KeyDelayHint">If using "Clipboard paste": leave empty or 0. If using "WM_CHAR": enter ms (e.g. 30).</system:String>
     <system:String x:Key="ui_ActionEdit_WaitFixed">Fixed wait time (ms)</system:String>
@@ -558,7 +596,7 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_ActionEdit_MatchThreshold">Match threshold</system:String>
     <system:String x:Key="ui_ActionEdit_ClickOnFound">Auto-click on image center when found</system:String>
     <system:String x:Key="ui_ActionEdit_RandomOffset">Random offset (px)</system:String>
-    <system:String x:Key="ui_ActionEdit_RetryUntilFound">🔄 Retry until found</system:String>
+    <system:String x:Key="ui_ActionEdit_RetryUntilFound">Retry until found</system:String>
     <system:String x:Key="ui_ActionEdit_RetryHint">RetryUntilFound: macro keeps scanning in a loop until the image is found, then runs Then. If MaxRetryCount > 0 and limit is reached → runs Else.</system:String>
     <system:String x:Key="ui_ActionEdit_OcrText">Text to match</system:String>
     <system:String x:Key="ui_ActionEdit_IgnoreCase">Case-insensitive</system:String>
@@ -605,34 +643,34 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_ActionEdit_WaitChild">Wait for child macro to finish (unchecked = parallel)</system:String>
     <system:String x:Key="ui_ActionEdit_CallMacroHint">When "Pass variables" is enabled, {{username}}, {{password}} from the parent CSV will be passed to the child macro. The child macro can use these variables normally.</system:String>
     <system:String x:Key="ui_ActionEdit_Browse">Browse...</system:String>
-    <system:String x:Key="ui_ActionEdit_PickCoord">📍 Pick coordinate</system:String>
-    <system:String x:Key="ui_ActionEdit_TelegramTestMsg">✅ SmartMacroAI connected successfully!</system:String>
+    <system:String x:Key="ui_ActionEdit_PickCoord">Pick coordinate</system:String>
+    <system:String x:Key="ui_ActionEdit_TelegramTestMsg">SmartMacroAI connected successfully!</system:String>
     <system:String x:Key="ui_ActionEdit_SendingTest">[Telegram] Sending test message...</system:String>
-    <system:String x:Key="ui_ActionEdit_RoiHeader">🔍 Search region (ROI) — optional, leave blank for full window</system:String>
+    <system:String x:Key="ui_ActionEdit_RoiHeader">Search region (ROI) — optional, leave blank for full window</system:String>
     <system:String x:Key="ui_ActionEdit_RoiX">X</system:String>
     <system:String x:Key="ui_ActionEdit_RoiY">Y</system:String>
     <system:String x:Key="ui_ActionEdit_RoiW">W</system:String>
     <system:String x:Key="ui_ActionEdit_RoiH">H</system:String>
     <system:String x:Key="ui_ActionEdit_KeyPressLabel">Key to press</system:String>
     <system:String x:Key="ui_ActionEdit_KeyPressPlaceholder">Click here and press a key...</system:String>
-    <system:String x:Key="ui_ActionEdit_ClearBtn">✕ Clear</system:String>
+    <system:String x:Key="ui_ActionEdit_ClearBtn">Clear</system:String>
     <system:String x:Key="ui_ActionEdit_HoldMs">Hold duration (ms):</system:String>
     <system:String x:Key="ui_ActionEdit_KeyPressHint">Press hotkeys or regular keys (F1–F24, Ctrl, Alt, Shift, Enter…). Not for text strings — use "Type Text" instead.</system:String>
     <system:String x:Key="ui_ActionEdit_KeySendMode">Key send mode:</system:String>
     <system:String x:Key="ui_ActionEdit_AutoStealth">Auto / Stealth (PostMessage)</system:String>
     <system:String x:Key="ui_ActionEdit_SendInputTip">Use SendInput for Discord, Chromium browsers, Electron, Unity. Requires foreground window.</system:String>
     <system:String x:Key="ui_ActionEdit_RawInputTip">SendInput with pure scan codes for DirectX games and Anti-Cheat. Requires foreground window.</system:String>
-    <system:String x:Key="ui_ActionEdit_DriverLevel">🎮 Driver Level — anti-cheat games (requires Interception driver)</system:String>
+    <system:String x:Key="ui_ActionEdit_DriverLevel">Driver Level — anti-cheat games (requires Interception driver)</system:String>
     <system:String x:Key="ui_ActionEdit_DriverTip">Keyboard emulation at kernel driver level — bypasses HackShield, NGS, EAC. Requires one-time Interception Driver install with Admin rights.</system:String>
     <system:String x:Key="ui_ActionEdit_ForegroundNote">↑ Window will be brought to foreground when using SendInput or Raw Input.</system:String>
     <system:String x:Key="ui_ActionEdit_ClickMode">Click mode:</system:String>
-    <system:String x:Key="ui_ActionEdit_ClickStealth">🔇 Stealth — runs in background, doesn't grab mouse (recommended)</system:String>
-    <system:String x:Key="ui_ActionEdit_ClickRaw">⚡ Raw — grabs physical mouse, game receives input</system:String>
+    <system:String x:Key="ui_ActionEdit_ClickStealth">Stealth — runs in background, doesn't grab mouse (recommended)</system:String>
+    <system:String x:Key="ui_ActionEdit_ClickRaw">Raw — grabs physical mouse, game receives input</system:String>
     <system:String x:Key="ui_ActionEdit_ClickRawTip">SendInput grabs the physical mouse — game receives it, requires foreground window.</system:String>
-    <system:String x:Key="ui_ActionEdit_ClickHw">🖥️ Hardware — full HW mode (foreground required)</system:String>
-    <system:String x:Key="ui_ActionEdit_ClickDriver">🎮 Driver Level — anti-cheat game receives input (requires Interception driver)</system:String>
+    <system:String x:Key="ui_ActionEdit_ClickHw">Hardware — full HW mode (foreground required)</system:String>
+    <system:String x:Key="ui_ActionEdit_ClickDriver">Driver Level — anti-cheat game receives input (requires Interception driver)</system:String>
     <system:String x:Key="ui_ActionEdit_ClickDriverTip">Mouse emulation at kernel driver level — bypasses HackShield, NGS, EAC. Requires one-time Interception Driver install with Admin rights.</system:String>
-    <system:String x:Key="ui_ActionEdit_RetrySettings">⚙️ Retry settings (when "Retry until found" is enabled)</system:String>
+    <system:String x:Key="ui_ActionEdit_RetrySettings">Retry settings (when "Retry until found" is enabled)</system:String>
     <system:String x:Key="ui_ActionEdit_RetryInterval">Retry interval (ms):</system:String>
     <system:String x:Key="ui_ActionEdit_MaxRetry">Max retries (0=infinite):</system:String>
     <system:String x:Key="ui_ActionEdit_ImageFilter">Images</system:String>
@@ -685,8 +723,8 @@ sc delete keyboard &amp; sc delete mouse</system:String>
     <system:String x:Key="ui_ProfileEdit_ProxyPortHint">e.g. 8080</system:String>
 
     <!-- RunHistoryDialog -->
-    <system:String x:Key="ui_History_TitleFmt">📊 History: {0}</system:String>
-    <system:String x:Key="ui_History_TitleAll">📊 All Run History</system:String>
+    <system:String x:Key="ui_History_TitleFmt">History: {0}</system:String>
+    <system:String x:Key="ui_History_TitleAll">All Run History</system:String>
     <system:String x:Key="ui_History_ShowAll">Showing all macros</system:String>
     <system:String x:Key="ui_History_NoLog">(No log)</system:String>
     <system:String x:Key="ui_History_SelectRecord">(Select a record to view log)</system:String>
@@ -731,8 +769,8 @@ Error details:
     <system:String x:Key="ui_Engine_ResetAllVars">    → [ResetVars] All variables cleared</system:String>
     <system:String x:Key="ui_Engine_TelegramCaptionStep">Step {0}: {1}</system:String>
     <system:String x:Key="ui_Engine_TelegramCaptionError">Error: {0}</system:String>
-    <system:String x:Key="ui_Engine_OcrRegionOutOfBounds">    ⚠ OCR region out of screen — skipping step ({0})</system:String>
-    <system:String x:Key="ui_Engine_OcrLowConfidence">    ⚠ OCR result may be inaccurate (confidence &lt; 60%)</system:String>
+    <system:String x:Key="ui_Engine_OcrRegionOutOfBounds">    OCR region out of screen — skipping step ({0})</system:String>
+    <system:String x:Key="ui_Engine_OcrLowConfidence">    OCR result may be inaccurate (confidence &lt; 60%)</system:String>
     <system:String x:Key="ui_Engine_OcrMatchedAfter">    → OCR matched after {0}ms</system:String>
     <system:String x:Key="ui_Engine_WaitImageFound">    → Image appeared after {0}ms — continuing</system:String>
     <system:String x:Key="ui_Engine_TypeTextEmpty">  TypeText — skipped (empty text)</system:String>
@@ -744,14 +782,14 @@ Error details:
     <system:String x:Key="ui_Engine_InterceptionNotInstalled">[WARN] Interception driver not installed — falling back to {0}</system:String>
     <system:String x:Key="ui_Engine_TelegramSkippedEmpty">  Telegram — SKIPPED (BotToken or ChatId empty)</system:String>
     <system:String x:Key="ui_Engine_TelegramSkippedEmptyMsg">  Telegram — SKIPPED (message empty)</system:String>
-    <system:String x:Key="ui_Engine_SubMacroTooDeep">  [Sub-macro] ❌ Recursion too deep ({0} levels) — infinite loop detected! Stopping to protect memory.</system:String>
-    <system:String x:Key="ui_Engine_SubMacroNoScript">  [Sub-macro] ❌ No child script selected</system:String>
-    <system:String x:Key="ui_Engine_SubMacroFileNotFound">  [Sub-macro] ❌ File not found: {0}</system:String>
-    <system:String x:Key="ui_Engine_SubMacroSelfCall">  [Sub-macro] ❌ Macro cannot call itself!</system:String>
-    <system:String x:Key="ui_Engine_SubMacroReadFailed">  [Sub-macro] ❌ Cannot read: {0}</system:String>
-    <system:String x:Key="ui_Engine_SubMacroStarted">  [Sub-macro] ▶ Level {0}/{1}: {2}</system:String>
-    <system:String x:Key="ui_Engine_SubMacroComplete">  [Sub-macro] ✅ Completed level {0}: {1}</system:String>
-    <system:String x:Key="ui_Engine_SubMacroLaunched">  [Sub-macro] 🚀 Launched (parallel): {0}</system:String>
+    <system:String x:Key="ui_Engine_SubMacroTooDeep">  [Sub-macro] Recursion too deep ({0} levels) — infinite loop detected! Stopping to protect memory.</system:String>
+    <system:String x:Key="ui_Engine_SubMacroNoScript">  [Sub-macro] No child script selected</system:String>
+    <system:String x:Key="ui_Engine_SubMacroFileNotFound">  [Sub-macro] File not found: {0}</system:String>
+    <system:String x:Key="ui_Engine_SubMacroSelfCall">  [Sub-macro] Macro cannot call itself!</system:String>
+    <system:String x:Key="ui_Engine_SubMacroReadFailed">  [Sub-macro] Cannot read: {0}</system:String>
+    <system:String x:Key="ui_Engine_SubMacroStarted">  [Sub-macro] Level {0}/{1}: {2}</system:String>
+    <system:String x:Key="ui_Engine_SubMacroComplete">  [Sub-macro] Completed level {0}: {1}</system:String>
+    <system:String x:Key="ui_Engine_SubMacroLaunched">  [Sub-macro] Launched (parallel): {0}</system:String>
     <system:String x:Key="ui_Engine_ClipboardPasteFlash">    → Clipboard paste: {0} characters → Electron app (flash fallback)</system:String>
 
     <!-- Canvas: Stop All -->
@@ -810,13 +848,13 @@ Error details:
     <system:String x:Key="ui_Log_AddedToThenElse">Added {0} to {1}</system:String>
 
     <!-- Scheduler -->
-    <system:String x:Key="ui_Log_SchedActivated">[⏰ Scheduler] Macro "{0}" activated at {1}</system:String>
+    <system:String x:Key="ui_Log_SchedActivated">[Scheduler] Macro "{0}" activated at {1}</system:String>
     <system:String x:Key="ui_Log_SchedAlreadyRunning">[Scheduler] "{0}" is running, skipping.</system:String>
     <system:String x:Key="ui_Log_SchedWindowNotFound">[Scheduler] Window not found: {0}</system:String>
-    <system:String x:Key="ui_Log_SchedFileReadError">[Scheduler] ❌ Cannot read file: {0}</system:String>
-    <system:String x:Key="ui_Log_SchedWindowNotFound2">[Scheduler] ❌ Window not found: {0}</system:String>
-    <system:String x:Key="ui_Log_SchedCompleted">[Scheduler] ✅ "{0}" completed.</system:String>
-    <system:String x:Key="ui_Log_SchedError">[Scheduler] ❌ Error: {0}</system:String>
+    <system:String x:Key="ui_Log_SchedFileReadError">[Scheduler] Cannot read file: {0}</system:String>
+    <system:String x:Key="ui_Log_SchedWindowNotFound2">[Scheduler] Window not found: {0}</system:String>
+    <system:String x:Key="ui_Log_SchedCompleted">[Scheduler] "{0}" completed.</system:String>
+    <system:String x:Key="ui_Log_SchedError">[Scheduler] Error: {0}</system:String>
     <system:String x:Key="ui_Log_SchedRegistered">[Scheduler] Registered: {0} ({1})</system:String>
 
     <!-- Schedule info -->
@@ -832,7 +870,7 @@ Error details:
     <system:String x:Key="ui_Game_AutoDetectFound">[AutoDetect] Game detected: "{0}" ({1})</system:String>
     <system:String x:Key="ui_Game_DriverInstalled">[AutoDetect] Driver installed — using Driver Level mode</system:String>
     <system:String x:Key="ui_Game_DriverUnavailable">[AutoDetect] Driver Level unavailable — falling back to Raw mode</system:String>
-    <system:String x:Key="ui_Game_DriverWarning">⚠️ Driver not installed — using Raw mode (game may not detect input)</system:String>
+    <system:String x:Key="ui_Game_DriverWarning">Driver not installed — using Raw mode (game may not detect input)</system:String>
     <system:String x:Key="ui_Game_DriverReady">[AutoDetect] Driver ready — auto using Driver Level</system:String>
 
     <!-- Update checker -->
@@ -861,10 +899,10 @@ Error details:
     <system:String x:Key="ui_ActionType_WebNavigate">Web: Navigate</system:String>
     <system:String x:Key="ui_ActionType_WebClick">Web: Click</system:String>
     <system:String x:Key="ui_ActionType_WebType">Web: Type Text</system:String>
-    <system:String x:Key="ui_Action_CallMacro">📂 Call Sub-Macro</system:String>
-    <system:String x:Key="ui_Action_Scroll">🖱️ Scroll</system:String>
-    <system:String x:Key="ui_Action_Drag">↔️ Drag</system:String>
-    <system:String x:Key="ui_Action_IfPixelColor">🎨 IF Pixel Color</system:String>
+    <system:String x:Key="ui_Action_CallMacro">Call Sub-Macro</system:String>
+    <system:String x:Key="ui_Action_Scroll">Scroll</system:String>
+    <system:String x:Key="ui_Action_Drag">Drag</system:String>
+    <system:String x:Key="ui_Action_IfPixelColor">IF Pixel Color</system:String>
 
     <!-- MacroLockDialog -->
     <system:String x:Key="ui_Lock_EmptyPwd">Password cannot be empty.</system:String>
@@ -875,8 +913,8 @@ Error details:
     <system:String x:Key="ui_Pwd_EnterPwd">Please enter a password.</system:String>
 
     <!-- MacroLockService -->
-    <system:String x:Key="ui_Lock_Locked">🔒 Locked</system:String>
-    <system:String x:Key="ui_Lock_Unlocked">🔓 Unlocked</system:String>
+    <system:String x:Key="ui_Lock_Locked">Locked</system:String>
+    <system:String x:Key="ui_Lock_Unlocked">Unlocked</system:String>
 
     <!-- AppNotification -->
     <system:String x:Key="ui_Time_JustNow">just now</system:String>
@@ -896,8 +934,8 @@ Error details:
     <system:String x:Key="ui_Runner_Error">[{0}] Error: {1}</system:String>
 
     <!-- MacroScript Telegram templates -->
-    <system:String x:Key="ui_Telegram_SuccessTemplate">✅ &lt;b&gt;{MacroName}&lt;/b&gt; completed!\n📊 Done: &lt;b&gt;{RowsDone}/{RowsTotal}&lt;/b&gt; rows\n⏱ Duration: &lt;code&gt;{Duration}&lt;/code&gt;\n💻 PC: &lt;code&gt;{MachineName}&lt;/code&gt;</system:String>
-    <system:String x:Key="ui_Telegram_ErrorTemplate">❌ &lt;b&gt;{MacroName}&lt;/b&gt; failed!\n📊 Done: &lt;b&gt;{RowsDone}/{RowsTotal}&lt;/b&gt; rows\n🔴 Error: &lt;code&gt;{ErrorMessage}&lt;/code&gt;\n💻 PC: &lt;code&gt;{MachineName}&lt;/code&gt;</system:String>
+    <system:String x:Key="ui_Telegram_SuccessTemplate">&lt;b&gt;{MacroName}&lt;/b&gt; completed!\nDone: &lt;b&gt;{RowsDone}/{RowsTotal}&lt;/b&gt; rows\nDuration: &lt;code&gt;{Duration}&lt;/code&gt;\nPC: &lt;code&gt;{MachineName}&lt;/code&gt;</system:String>
+    <system:String x:Key="ui_Telegram_ErrorTemplate">&lt;b&gt;{MacroName}&lt;/b&gt; failed!\nDone: &lt;b&gt;{RowsDone}/{RowsTotal}&lt;/b&gt; rows\nError: &lt;code&gt;{ErrorMessage}&lt;/code&gt;\nPC: &lt;code&gt;{MachineName}&lt;/code&gt;</system:String>
 
     <!-- MacroRecorder -->
     <system:String x:Key="ui_Recorder_ManualInput">Manual Input</system:String>
@@ -972,7 +1010,7 @@ Error details:
     <system:String x:Key="ui_Tmpl_ImageDetectDesc">Wait for image to appear then perform action</system:String>
     <system:String x:Key="ui_Tmpl_CheckImage">Check image</system:String>
     <system:String x:Key="ui_Tmpl_IfImageFound">If image found</system:String>
-    <system:String x:Key="ui_Tmpl_IfImageElseWait">⏳ Wait 1s then retry</system:String>
+    <system:String x:Key="ui_Tmpl_IfImageElseWait">Wait 1s then retry</system:String>
     <system:String x:Key="ui_Tmpl_WaitAgain">Wait again</system:String>
     <system:String x:Key="ui_Tmpl_HotkeyAutoDesc">Press hotkey combination on a cycle</system:String>
     <system:String x:Key="ui_Tmpl_LoopHotkey">Loop hotkey</system:String>
@@ -989,13 +1027,13 @@ Error details:
     <system:String x:Key="ui_Tmpl_MapleDesc">MapleStory auto farm: buff, attack, HP pot, move, loot — Driver Level mode (bypass anti-cheat)</system:String>
     <system:String x:Key="ui_Tmpl_LoopSkills">Loop skills</system:String>
     <system:String x:Key="ui_Tmpl_SkillKey">Skill {0}</system:String>
-    <system:String x:Key="ui_Tmpl_NameAutoLogin">🔐 Auto Login</system:String>
-    <system:String x:Key="ui_Tmpl_NameAutoFill">📊 Auto Fill CSV</system:String>
-    <system:String x:Key="ui_Tmpl_NameAutoRepeat">🔄 Auto Repeat Task</system:String>
-    <system:String x:Key="ui_Tmpl_NameImageDetect">🔍 Image Detection Loop</system:String>
-    <system:String x:Key="ui_Tmpl_NameHotkey">⌨️ Hotkey Automation</system:String>
-    <system:String x:Key="ui_Tmpl_NameGameFarm">🎮 Game Farming Loop</system:String>
-    <system:String x:Key="ui_Tmpl_NameBlank">🚀 Blank Macro</system:String>
+    <system:String x:Key="ui_Tmpl_NameAutoLogin">Auto Login</system:String>
+    <system:String x:Key="ui_Tmpl_NameAutoFill">Auto Fill CSV</system:String>
+    <system:String x:Key="ui_Tmpl_NameAutoRepeat">Auto Repeat Task</system:String>
+    <system:String x:Key="ui_Tmpl_NameImageDetect">Image Detection Loop</system:String>
+    <system:String x:Key="ui_Tmpl_NameHotkey">Hotkey Automation</system:String>
+    <system:String x:Key="ui_Tmpl_NameGameFarm">Game Farming Loop</system:String>
+    <system:String x:Key="ui_Tmpl_NameBlank">Blank Macro</system:String>
 
     <!-- CsvDataService -->
     <system:String x:Key="ui_Csv_SelectFile">Select CSV or TXT data file</system:String>

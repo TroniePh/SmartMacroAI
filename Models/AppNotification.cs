@@ -19,14 +19,7 @@ public sealed class AppNotification
     public string? MacroName { get; set; }
     public string? ActionPath { get; set; }
 
-    public string TypeIcon => Type switch
-    {
-        NotificationType.Success => "✅",
-        NotificationType.Error => "❌",
-        NotificationType.Warning => "⚠️",
-        NotificationType.Schedule => "⏰",
-        _ => "ℹ️"
-    };
+    public string TypeIcon => "";
 
     public string TypeColor => Type switch
     {
